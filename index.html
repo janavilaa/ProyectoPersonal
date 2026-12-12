@@ -3,183 +3,864 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f6f1">
-  <meta name="description" content="Una exploración de los registros de Tiempo de uso por aplicación y franja horaria, del 20 de octubre al 3 de noviembre de 2026.">
-  <title>¿Cómo se distribuye mi actividad digital en función de la hora del día?</title>
-  <link rel="stylesheet" href="styles-jana.css">
-  <script src="script.js" defer></script>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Solo un momento: un proyecto visual sobre quince días de uso del teléfono.">
+  <title>Solo un momento,</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="#inicio" aria-label="Inicio">J<span>·</span></a>
+  <header class="site-menu">
+    <a class="wordmark" href="#inicio" aria-label="Volver al inicio">J<span>·</span></a>
     <nav aria-label="Navegación principal">
-      <a href="#pregunta">Pregunta de investigación</a>
-      <a href="#datos">Datos</a>
-      <a href="#horas">Distribución horaria</a>
-      <a href="#patrones">Patrones</a>
-      <a href="#comportamiento">Comportamiento</a>
-      <a href="#conclusiones">Conclusiones</a>
-      <a href="#narrativa">Narrativa visual</a>
+      <a href="#15-dias">15 DÍAS</a>
+      <a href="#diario">DIARIO</a>
+      <a href="#patrones">HORAS</a>
+      <a href="#patrones">PATRONES</a>
+      <a href="#tu-dia">TU DÍA</a>
+      <a href="#memoria">MEMORIA</a>
     </nav>
-    <span class="header-period">OCT — NOV 2026</span>
+    <span class="menu-index">PROYECTO PERSONAL</span>
   </header>
-
-  <main id="inicio">
-    <section id="pregunta" class="hero section-shell">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> PREGUNTA DE INVESTIGACIÓN</p>
-        <h1>¿Cómo se distribuye mi actividad digital en función de la hora del día?</h1>
-        <p class="hero-intro">Este proyecto analiza cómo se distribuye mi actividad digital en función de la hora del día, a partir de la recopilación de datos de uso de mi teléfono móvil durante 15 días. Mediante la clasificación del tiempo dedicado a cada aplicación y su distribución en diferentes franjas horarias, busco identificar patrones de comportamiento y observar cómo varían mis hábitos digitales a lo largo de la jornada. El objetivo es descubrir qué aplicaciones predominan en cada momento del día, cuándo concentro mayor actividad y cómo cambia mi consumo digital desde que empieza el día hasta que termina.</p>
-      </div>
-      <div class="stat-rotator" aria-label="Estadísticas relacionadas con el proyecto">
-        <div class="stat-rotator-top"><span id="stat-counter" class="eyebrow">01 / 04</span><div class="stat-controls"><button id="stat-prev" type="button" aria-label="Dato anterior">←</button><button id="stat-next" type="button" aria-label="Dato siguiente">→</button></div></div>
-        <p id="rotating-stat-text" aria-live="polite"></p>
-        <a id="rotating-stat-source" href="#patrones" target="_blank" rel="noopener">Fuente</a>
-        <div id="stat-dots" class="stat-dots" aria-label="Elegir dato"></div>
-      </div>
-      <div class="hero-foot"><span>20 OCT — 03 NOV 2026</span></div>
+  <main>
+    <section class="intro intro-redesign" id="inicio" aria-labelledby="project-title">
+      <style>
+        .intro-redesign{--inicio-paper:#F2F0EC;--inicio-ink:#111210;--inicio-green:#5B7F54;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,5vh,48px);padding:clamp(130px,18vh,180px) clamp(24px,5.5vw,86px) 48px;background:var(--inicio-paper);color:var(--inicio-ink);overflow:hidden}
+        .intro-redesign .intro-title{align-self:flex-start;margin:0;width:fit-content;max-width:100%;text-align:left;font-family:"Akzidenz-Grotesk Black","Akzidenz-Grotesk","Helvetica Neue","Inter Tight",Arial,sans-serif;font-size:clamp(62px,10vw,164px);font-weight:950;-webkit-text-stroke:.035em currentColor;line-height:.82;letter-spacing:-.055em;white-space:nowrap}
+        .intro-redesign .intro-subtitle{align-self:center;margin:0;color:#555a53;text-align:center;font:400 10px/1.5 "Montserrat","Helvetica Neue",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+        .intro-redesign .intro-start{align-self:center;display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:clamp(20px,4vh,40px);padding:0 25px;border:1px solid #5B7F54;border-radius:10px;background:#5B7F54;color:#fffefa;text-decoration:none;font:500 10px/1 "Montserrat","Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;transition:background .2s,color .2s,transform .2s}
+        .intro-redesign .intro-start:hover{background:#496b43;transform:translateY(-2px)}
+        @media(max-width:700px){.intro-redesign{min-height:100svh;padding:128px 22px 34px;gap:26px}.intro-redesign .intro-title{font-size:clamp(48px,12.5vw,86px);line-height:.88;white-space:normal}.intro-redesign .intro-subtitle{max-width:300px;font-size:8px;letter-spacing:.17em}.intro-redesign .intro-start{min-height:48px;margin-top:16px;padding:0 21px}}
+        @media(prefers-reduced-motion:reduce){.intro-redesign .intro-start{transition:none}}
+      </style>
+      <h1 class="intro-title" id="project-title">SOLO UN MOMENTO</h1>
+      <p class="intro-subtitle">QUINCE DÍAS DE MI VIDA DIGITAL, HORA A HORA</p>
+      <a class="intro-start" href="#quince-dias" onclick="event.preventDefault();document.getElementById('15-dias').scrollIntoView({behavior:'smooth'})">EMPEZAR →</a>
     </section>
 
-    <section id="datos" class="overview section-shell">
-      <div class="section-heading">
-        <div><p class="eyebrow">02 — LOS DATOS</p><h2>El registro<br><em>día a día.</em></h2></div>
-        <p class="section-note">Registros de Tiempo de uso del iPhone durante 15 días, organizados por aplicación, hora y total diario.</p>
-      </div>
-      <div class="stat-row" aria-label="Resumen del conjunto de datos">
-        <div class="stat"><strong>15</strong><span>días registrados</span></div>
-        <div class="stat"><strong>120</strong><span>registros por app y franja</span></div>
-        <div class="stat"><strong>7</strong><span>aplicaciones</span></div>
-        <div class="stat"><strong>15</strong><span>totales diarios</span></div>
-      </div>
-      <div class="chart-card daily-card">
-        <div class="chart-title-row">
-          <div><h3>Tiempo de uso diario</h3><p>Horas y minutos por día</p></div>
+    <section class="content-scroll quince-dias" id="quince-dias" aria-labelledby="quince-title">
+      <style>
+        .quince-dias{--q-bg:#F2F0EC;--q-card:#FAFAF8;--q-ink:#151614;--q-green-1:#BFD5BD;--q-green-2:#A8B99A;--q-green-3:#72A672;--q-green-4:#5B7F54;min-height:100svh;padding:clamp(104px,12vh,132px) 24px 70px;background:var(--q-bg);color:var(--q-ink)}
+        .quince-dias .anchor-alias{display:block;height:0;scroll-margin-top:86px}
+        .q-card{position:relative;display:flex;flex-direction:column;width:min(100%,1100px);aspect-ratio:1.075;margin:0 auto;padding:clamp(42px,5vw,56px);overflow:hidden;border-radius:44px;background:var(--q-card);box-shadow:0 30px 80px rgba(0,0,0,.08);opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+        .q-card.is-entered{opacity:1;transform:translateY(0)}
+        .q-header{display:flex;align-items:center;justify-content:space-between;min-height:40px}
+        .q-title-line{display:flex;align-items:baseline;gap:14px}
+        .q-number{color:#9a9a9a;font:300 34px/1 Montserrat,"Helvetica Neue",Arial,sans-serif}
+        .q-heading{margin:0;color:#181917;font:500 34px/1 Montserrat,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}
+        .q-progress{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#5B7F54 var(--progress,0%),#e4e5e1 0)}
+        .q-progress::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--q-card)}
+        .q-body{position:relative;display:grid;grid-template-columns:minmax(250px,.82fr) minmax(0,1.18fr);gap:28px;flex:1;min-height:560px;margin-top:80px}
+        .q-app-list{position:relative;z-index:2;min-height:0;padding:0}
+        .q-app-block{display:grid;justify-items:start;gap:8px}
+        .q-app-block:nth-child(1){position:absolute;top:calc(50% - 245px);left:0;right:0;transform:translateY(-50%)}
+        .q-app-block:nth-child(2){position:absolute;top:50%;left:0;right:0;transform:translateY(-50%)}
+        .q-app-block:nth-child(3){position:absolute;top:calc(50% + 245px);left:0;right:0;transform:translateY(-50%)}
+        .q-app-block strong{color:#171816;font:500 clamp(42px,5.1vw,56px)/.95 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+        .q-app-block span{color:#5B7F54;font:500 16px/1.25 Montserrat,"Helvetica Neue",Arial,sans-serif}
+        .q-app-block.is-muted{opacity:.3}.q-app-block.is-active strong{color:#5B7F54}
+        .q-others{position:absolute;left:0;bottom:0;margin:0;width:100%;max-width:340px}
+        .q-others-label{margin:0 0 12px;color:#9a9a9a;font:400 10px/1.5 Montserrat,"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+        .q-others-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+        .q-other-item{display:flex;align-items:center;gap:8px;font:500 13px/1.2 Montserrat,"Helvetica Neue",Arial,sans-serif;color:#5B7F54;transition:opacity .3s;cursor:default}
+        .q-other-item i{width:10px;height:10px;flex:none;border-radius:2px}
+        .q-other-item b{margin-left:auto;color:#171816;font-weight:500;font-variant-numeric:tabular-nums}
+        .q-other-item.is-muted{opacity:.3}.q-other-item.is-active b{color:#5B7F54}
+        .q-chart-wrap{position:relative;z-index:2;display:grid;place-items:center;min-width:0;min-height:560px;height:100%}
+        .q-chart{width:min(100%,560px);height:auto;aspect-ratio:1;overflow:visible}
+        .q-chart .q-rays{clip-path:url(#q-left-half)}
+        .q-ray{stroke-width:2;stroke-linecap:butt;opacity:.88;stroke-dasharray:0 1000}
+        .q-card.is-entered .q-ray{animation:q-ray-draw .56s linear forwards;animation-delay:calc(var(--ray-index)*4ms)}
+        @keyframes q-ray-draw{to{stroke-dasharray:1000 0}}
+        .q-ray.is-active{stroke-width:2.8;opacity:1}.q-ray.is-muted{opacity:.3}
+        .q-disk{clip-path:url(#q-left-half)}
+        .q-sector-hit{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
+        .q-sector-hit.is-muted{opacity:.3}.q-sector-hit.is-active{opacity:1}
+        .q-outer-arc{fill:none;stroke:#72A672;stroke-width:1;stroke-dasharray:2 5;opacity:.6}
+        .q-connectors{position:absolute;inset:0;z-index:3;width:100%;height:100%;overflow:visible;pointer-events:none}
+        .q-connector{fill:none;stroke:#72A672;stroke-width:1;stroke-opacity:.6;stroke-dasharray:var(--line-length);stroke-dashoffset:var(--line-length);transition:stroke-dashoffset 1s ease,opacity .3s}
+        .q-card.is-entered .q-connector{stroke-dashoffset:0}
+        .q-connector.is-muted{opacity:.3}.q-connector-dot{fill:#72A672;opacity:0;transition:opacity .2s .95s}.q-card.is-entered .q-connector-dot{opacity:1}
+        .q-progress-fill{transition:background .1s linear}
+        .q-body [hidden]{display:none!important}
+        @media(max-width:760px){.quince-dias{padding:100px 16px 54px}.q-card{width:min(100%,560px);aspect-ratio:auto;min-height:0;padding:30px 24px 28px;border-radius:34px}.q-number,.q-heading{font-size:28px}.q-body{display:flex;flex-direction:column;gap:12px;margin-top:38px;min-height:0}.q-chart-wrap{order:-1;width:100%;height:min(84vw,390px);min-height:270px}.q-chart{width:min(100%,390px)}.q-app-list{display:flex;flex-direction:column;justify-content:flex-start;gap:20px;padding:12px 0 0}.q-app-block,.q-app-block:nth-child(1),.q-app-block:nth-child(2),.q-app-block:nth-child(3){position:static;transform:none;gap:4px}.q-app-block strong{font-size:42px}.q-app-block span{font-size:14px}.q-connectors{display:none}.q-others{position:static;margin-top:18px}.q-card.is-entered .q-ray{animation-duration:.4s}}
+        @media(prefers-reduced-motion:reduce){.q-card,.q-connector{transition:none}.q-card.is-entered .q-ray{animation-duration:.01ms;animation-delay:0ms}}
+      </style>
+      <span class="anchor-alias" id="15-dias" aria-hidden="true"></span>
+      <article class="q-card" id="q-card">
+        <header class="q-header"><div class="q-title-line"><span class="q-number">01</span><h2 class="q-heading" id="quince-title">15 días</h2></div><div class="q-progress" id="q-progress" aria-label="Progreso de lectura de la sección"></div></header>
+        <div class="q-body" id="q-body">
+          <svg class="q-connectors" id="q-connectors" aria-hidden="true"></svg>
+          <div class="q-app-list" id="q-app-list" aria-label="Tres aplicaciones principales"></div>
+          <div class="q-chart-wrap"><svg class="q-chart" id="q-chart" viewBox="0 0 560 560" role="img" aria-label="Semicírculo radial con la distribución de minutos por aplicación"></svg></div>
+          <div hidden id="app-share-list"></div><div hidden id="share-graphic"></div><div hidden id="share-app-cards"></div>
         </div>
-        <div id="daily-chart" class="daily-chart" role="group" aria-label="Gráfico interactivo del tiempo total diario"></div>
-        <div class="chart-footer"><span>20 OCT — 03 NOV 2026</span><span>TIEMPO TOTAL POR DÍA</span></div>
-      </div>
+        <script>
+          const DATA = [{"dia":1,"fecha":"2026-10-20","sesiones":[{"app":"Instagram","inicio":"01:00","fin":"03:00","minutos":30},{"app":"Waze","inicio":"09:00","fin":"10:00","minutos":22},{"app":"Waze","inicio":"13:00","fin":"14:00","minutos":25},{"app":"WhatsApp","inicio":"17:00","fin":"20:00","minutos":38},{"app":"Safari","inicio":"17:00","fin":"18:00","minutos":25},{"app":"Instagram","inicio":"21:00","fin":"22:00","minutos":6},{"app":"Instagram","inicio":"23:00","fin":"00:00","minutos":7},{"app":"WhatsApp","inicio":"22:00","fin":"00:00","minutos":46},{"app":"Risk","inicio":"22:00","fin":"23:00","minutos":30}]},{"dia":2,"fecha":"2026-10-21","sesiones":[{"app":"TikTok","inicio":"01:00","fin":"02:00","minutos":34},{"app":"TikTok","inicio":"08:00","fin":"09:00","minutos":14},{"app":"TikTok","inicio":"09:00","fin":"10:00","minutos":34},{"app":"TikTok","inicio":"10:00","fin":"11:00","minutos":39},{"app":"Instagram","inicio":"12:00","fin":"13:00","minutos":15},{"app":"Waze","inicio":"13:00","fin":"14:00","minutos":26},{"app":"TikTok","inicio":"12:00","fin":"13:00","minutos":21},{"app":"Waze","inicio":"21:00","fin":"22:00","minutos":18},{"app":"Instagram","inicio":"22:00","fin":"00:00","minutos":48},{"app":"WhatsApp","inicio":"22:00","fin":"23:00","minutos":13},{"app":"TikTok","inicio":"23:00","fin":"00:00","minutos":14}]},{"dia":3,"fecha":"2026-10-22","sesiones":[{"app":"Instagram","inicio":"00:00","fin":"01:00","minutos":33},{"app":"Instagram","inicio":"09:00","fin":"10:00","minutos":9},{"app":"TikTok","inicio":"10:00","fin":"11:00","minutos":12},{"app":"Instagram","inicio":"11:00","fin":"12:00","minutos":24},{"app":"WhatsApp","inicio":"11:00","fin":"13:00","minutos":16},{"app":"Waze","inicio":"13:00","fin":"14:00","minutos":21},{"app":"Instagram","inicio":"16:00","fin":"17:00","minutos":7},{"app":"Waze","inicio":"19:00","fin":"20:00","minutos":26},{"app":"TikTok","inicio":"23:00","fin":"00:00","minutos":10}]},{"dia":4,"fecha":"2026-10-23","sesiones":[{"app":"Instagram","inicio":"00:00","fin":"01:00","minutos":14},{"app":"TikTok","inicio":"01:00","fin":"02:00","minutos":50},{"app":"Waze","inicio":"10:00","fin":"11:00","minutos":18},{"app":"Waze","inicio":"13:00","fin":"14:00","minutos":15},{"app":"WhatsApp","inicio":"13:00","fin":"14:00","minutos":9},{"app":"Instagram","inicio":"21:00","fin":"23:00","minutos":33},{"app":"Risk","inicio":"22:00","fin":"23:00","minutos":15},{"app":"TikTok","inicio":"23:00","fin":"00:00","minutos":14}]},{"dia":5,"fecha":"2026-10-24","sesiones":[{"app":"TikTok","inicio":"00:00","fin":"01:00","minutos":13},{"app":"TikTok","inicio":"10:00","fin":"11:00","minutos":15},{"app":"Instagram","inicio":"12:00","fin":"13:00","minutos":11},{"app":"TikTok","inicio":"12:00","fin":"13:00","minutos":19},{"app":"Instagram","inicio":"14:00","fin":"15:00","minutos":4},{"app":"Fotos","inicio":"21:00","fin":"22:00","minutos":26},{"app":"WhatsApp","inicio":"21:00","fin":"22:00","minutos":24}]},{"dia":6,"fecha":"2026-10-25","sesiones":[{"app":"Instagram","inicio":"10:00","fin":"12:00","minutos":20},{"app":"WhatsApp","inicio":"11:00","fin":"13:00","minutos":11},{"app":"WhatsApp","inicio":"14:00","fin":"15:00","minutos":5},{"app":"Instagram","inicio":"14:00","fin":"15:00","minutos":10},{"app":"Risk","inicio":"15:00","fin":"17:00","minutos":45},{"app":"Instagram","inicio":"16:00","fin":"17:00","minutos":15},{"app":"WhatsApp","inicio":"18:00","fin":"20:00","minutos":7},{"app":"Instagram","inicio":"22:00","fin":"23:00","minutos":29},{"app":"WhatsApp","inicio":"23:00","fin":"00:00","minutos":5},{"app":"TikTok","inicio":"23:00","fin":"00:00","minutos":33}]},{"dia":7,"fecha":"2026-10-26","sesiones":[{"app":"TikTok","inicio":"00:00","fin":"01:00","minutos":27},{"app":"Instagram","inicio":"07:00","fin":"09:00","minutos":7},{"app":"WhatsApp","inicio":"08:00","fin":"11:00","minutos":11},{"app":"Instagram","inicio":"14:00","fin":"16:00","minutos":43},{"app":"WhatsApp","inicio":"20:00","fin":"21:00","minutos":10},{"app":"Waze","inicio":"20:00","fin":"21:00","minutos":10},{"app":"Instagram","inicio":"22:00","fin":"00:00","minutos":44},{"app":"TikTok","inicio":"23:00","fin":"00:00","minutos":25}]},{"dia":8,"fecha":"2026-10-27","sesiones":[{"app":"TikTok","inicio":"01:00","fin":"02:00","minutos":91},{"app":"Instagram","inicio":"09:00","fin":"10:00","minutos":25},{"app":"TikTok","inicio":"10:00","fin":"13:00","minutos":25},{"app":"Instagram","inicio":"11:00","fin":"13:00","minutos":25},{"app":"WhatsApp","inicio":"12:00","fin":"13:00","minutos":13},{"app":"Waze","inicio":"13:00","fin":"14:00","minutos":17},{"app":"Instagram","inicio":"14:00","fin":"15:00","minutos":18},{"app":"TikTok","inicio":"15:00","fin":"17:00","minutos":37},{"app":"WhatsApp","inicio":"17:00","fin":"21:00","minutos":9},{"app":"Waze","inicio":"18:00","fin":"19:00","minutos":13},{"app":"Instagram","inicio":"22:00","fin":"23:00","minutos":10},{"app":"TikTok","inicio":"23:00","fin":"00:00","minutos":45}]},{"dia":9,"fecha":"2026-10-28","sesiones":[{"app":"Instagram","inicio":"00:00","fin":"01:00","minutos":55},{"app":"Waze","inicio":"09:00","fin":"10:00","minutos":23},{"app":"WhatsApp","inicio":"08:00","fin":"12:00","minutos":12},{"app":"WhatsApp","inicio":"13:00","fin":"23:00","minutos":35},{"app":"Waze","inicio":"13:00","fin":"14:00","minutos":16},{"app":"TikTok","inicio":"13:00","fin":"17:00","minutos":22},{"app":"Instagram","inicio":"14:00","fin":"21:00","minutos":36},{"app":"Instagram","inicio":"23:00","fin":"00:00","minutos":58}]},{"dia":10,"fecha":"2026-10-29","sesiones":[{"app":"TikTok","inicio":"00:00","fin":"02:00","minutos":79},{"app":"Instagram","inicio":"00:00","fin":"01:00","minutos":18},{"app":"Instagram","inicio":"08:00","fin":"09:00","minutos":7},{"app":"WhatsApp","inicio":"08:00","fin":"16:00","minutos":21},{"app":"Safari","inicio":"14:00","fin":"15:00","minutos":18},{"app":"Instagram","inicio":"18:00","fin":"21:00","minutos":24},{"app":"WhatsApp","inicio":"19:00","fin":"21:00","minutos":38},{"app":"Waze","inicio":"13:00","fin":"14:00","minutos":26},{"app":"Waze","inicio":"16:00","fin":"18:00","minutos":43}]},{"dia":11,"fecha":"2026-10-30","sesiones":[{"app":"TikTok","inicio":"00:00","fin":"01:00","minutos":43},{"app":"TikTok","inicio":"08:00","fin":"09:00","minutos":43},{"app":"Instagram","inicio":"08:00","fin":"10:00","minutos":39},{"app":"Waze","inicio":"10:00","fin":"11:00","minutos":18},{"app":"TikTok","inicio":"18:00","fin":"20:00","minutos":8},{"app":"WhatsApp","inicio":"08:00","fin":"19:00","minutos":30},{"app":"Instagram","inicio":"21:00","fin":"23:00","minutos":67}]},{"dia":12,"fecha":"2026-10-31","sesiones":[{"app":"Instagram","inicio":"11:00","fin":"13:00","minutos":44},{"app":"TikTok","inicio":"15:00","fin":"17:00","minutos":43},{"app":"WhatsApp","inicio":"09:00","fin":"10:00","minutos":4}]},{"dia":13,"fecha":"2026-11-01","sesiones":[{"app":"Instagram","inicio":"10:00","fin":"15:00","minutos":81},{"app":"TikTok","inicio":"11:00","fin":"16:00","minutos":36},{"app":"WhatsApp","inicio":"11:00","fin":"16:00","minutos":15},{"app":"Risk","inicio":"16:00","fin":"17:00","minutos":48},{"app":"Waze","inicio":"21:00","fin":"22:00","minutos":11},{"app":"Instagram","inicio":"23:00","fin":"00:00","minutos":42}]},{"dia":14,"fecha":"2026-11-02","sesiones":[{"app":"Instagram","inicio":"00:00","fin":"01:00","minutos":31},{"app":"TikTok","inicio":"01:00","fin":"03:00","minutos":96},{"app":"Waze","inicio":"09:00","fin":"10:00","minutos":27},{"app":"Waze","inicio":"13:00","fin":"14:00","minutos":24},{"app":"Instagram","inicio":"14:00","fin":"15:00","minutos":34},{"app":"Instagram","inicio":"16:00","fin":"17:00","minutos":28},{"app":"Waze","inicio":"19:00","fin":"20:00","minutos":11},{"app":"Instagram","inicio":"21:00","fin":"22:00","minutos":25}]},{"dia":15,"fecha":"2026-11-03","sesiones":[{"app":"TikTok","inicio":"00:00","fin":"02:00","minutos":61},{"app":"Waze","inicio":"09:00","fin":"10:00","minutos":22},{"app":"Waze","inicio":"17:00","fin":"18:00","minutos":26},{"app":"Instagram","inicio":"21:00","fin":"00:00","minutos":83},{"app":"WhatsApp","inicio":"21:00","fin":"22:00","minutos":12}]}];
+          (function(){
+            const section=document.getElementById("quince-dias"),card=document.getElementById("q-card"),body=document.getElementById("q-body"),list=document.getElementById("q-app-list"),svg=document.getElementById("q-chart"),lines=document.getElementById("q-connectors"),progress=document.getElementById("q-progress");
+            const palette=["#5B7F54","#72A672","#A8B99A","#BFD5BD"],totals={};
+            DATA.forEach(function(day){day.sesiones.forEach(function(row){const app=row.app.trim();totals[app]=(totals[app]||0)+Number(row.minutos||0);});});
+            const total=Object.values(totals).reduce(function(sum,value){return sum+value;},0);
+            const ranked=Object.keys(totals).map(function(app){return {app:app,minutos:totals[app],pct:total?totals[app]/total*100:0};}).sort(function(a,b){return b.minutos-a.minutos;});
+            const mainApps=ranked.slice(0,3),others=ranked.slice(3),otherMinutes=others.reduce(function(sum,item){return sum+item.minutos;},0),otherPct=total?otherMinutes/total*100:0;
+            const groups=mainApps.map(function(item,index){return {name:item.app,pct:item.pct,color:palette[index],opacity:1,items:[item]};});
+            const otherPalette=["#D3E3D1","#3F5F3A","#8CBF8C","#B9CDA8"];
+            others.forEach(function(item,index){item.color=otherPalette[index%otherPalette.length];groups.push({name:item.app,pct:item.pct,color:item.color,opacity:1,items:[item]});});
+            list.innerHTML=mainApps.map(function(item,index){return '<div class="q-app-block" data-group="'+item.app+'"><strong class="q-count" data-value="'+Math.round(item.pct)+'">0%</strong><span>'+item.app+'</span></div>';}).join("")+'<div class="q-others"><p class="q-others-label">+ '+others.length+' APPS MÁS · '+Math.round(otherPct)+'%</p><div class="q-others-grid">'+others.map(function(item){const shown=item.pct<1?"<1%":null;return '<div class="q-other-item" data-group="'+item.app+'" tabindex="0"><i style="background:'+item.color+'"></i><span>'+item.app+'</span>'+(shown?'<b>'+shown+'</b>':'<b class="q-count" data-value="'+Math.round(item.pct)+'">0%</b>')+'</div>';}).join("")+'</div></div>';
+            const width=560,height=560,cx=360,cy=280,r=205,inner=r*.65,outer=r+40;
+            function point(angle,radius){const t=angle*Math.PI/180;return {x:cx+radius*Math.cos(t),y:cy+radius*Math.sin(t)};}
+            function wedge(start,end,radius){const a=point(start,radius),b=point(end,radius);return "M "+cx+" "+cy+" L "+a.x+" "+a.y+" A "+radius+" "+radius+" 0 0 0 "+b.x+" "+b.y+" Z";}
+            function annular(start,end){const a=point(start,r),b=point(end,r),c=point(end,inner),d=point(start,inner);return "M "+a.x+" "+a.y+" A "+r+" "+r+" 0 0 0 "+b.x+" "+b.y+" L "+c.x+" "+c.y+" A "+inner+" "+inner+" 0 0 1 "+d.x+" "+d.y+" Z";}
+            const defs='<defs><clipPath id="q-left-half"><rect x="0" y="0" width="'+cx+'" height="'+height+'"/></clipPath><clipPath id="q-right-half"><rect x="'+cx+'" y="0" width="'+(width-cx)+'" height="'+height+'"/></clipPath><radialGradient id="q-disk-gradient" cx="70%" cy="42%" r="78%"><stop offset="0" stop-color="#BFD5BD" stop-opacity=".85"/><stop offset="1" stop-color="#72A672" stop-opacity=".58"/></radialGradient><radialGradient id="q-glow-gradient" gradientUnits="userSpaceOnUse" cx="'+cx+'" cy="'+cy+'" r="250"><stop offset="0" stop-color="#72A672" stop-opacity=".88"/><stop offset=".38" stop-color="#BFD5BD" stop-opacity=".68"/><stop offset="1" stop-color="#BFD5BD" stop-opacity="0"/></radialGradient><filter id="q-glow-blur" x="-30%" y="-30%" width="170%" height="170%"><feGaussianBlur stdDeviation="36"/></filter></defs>';
+            const glow='<g clip-path="url(#q-right-half)"><circle cx="'+cx+'" cy="'+cy+'" r="250" fill="url(#q-glow-gradient)" filter="url(#q-glow-blur)"/></g>';
+            const bg='<g class="q-disk"><circle cx="'+cx+'" cy="'+cy+'" r="'+inner+'" fill="url(#q-disk-gradient)"/></g>';
+            let cumulative=0,sectorMarkup="",rayMarkup="",hitMarkup="",sectorAngles=[];
+            groups.forEach(function(group,index){const start=-90-cumulative*1.8,end=start-group.pct*1.8;cumulative+=group.pct;sectorAngles.push({group:group,start:start,end:end,mid:(start+end)/2});sectorMarkup+='<path d="'+annular(start,end)+'" fill="'+group.color+'" fill-opacity=".12"/>';hitMarkup+='<path class="q-sector-hit" data-group="'+group.name+'" d="'+wedge(start,end,r)+'" tabindex="0" role="button" aria-label="'+group.name+', '+Math.round(group.pct)+' por ciento"/>';});
+            const rays=140;
+            for(let i=0;i<rays;i++){const fraction=i/(rays-1),angle=-90-fraction*180,pct=fraction*100;let acc=0,group=groups[groups.length-1];for(let j=0;j<groups.length;j++){acc+=groups[j].pct;if(pct<=acc){group=groups[j];break;}}const a=point(angle,inner),b=point(angle,r),extended=point(angle,inner-8);rayMarkup+='<line class="q-ray" data-group="'+group.name+'" data-x1="'+a.x+'" data-y1="'+a.y+'" data-x2="'+b.x+'" data-y2="'+b.y+'" data-ex1="'+extended.x+'" data-ey1="'+extended.y+'" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+group.color+'" stroke-opacity="'+group.opacity+'" style="--ray-index:'+i+'"/>';}
+            const dotted='M '+point(-90,outer).x+' '+point(-90,outer).y+' A '+outer+' '+outer+' 0 0 0 '+point(-270,outer).x+' '+point(-270,outer).y;
+            const axis='<path d="M '+cx+' '+(cy-r)+' L '+cx+' '+(cy+r)+'" fill="none" stroke="#A8B99A" stroke-opacity=".45" stroke-width="1"/>';
+            svg.innerHTML=defs+glow+'<g class="q-left-graphic" clip-path="url(#q-left-half)">'+bg+sectorMarkup+rayMarkup+'<path class="q-outer-arc" d="'+dotted+'"/>'+hitMarkup+axis+'</g>';
+            function groupHover(name){body.querySelectorAll("[data-group]").forEach(function(element){const active=element.dataset.group===name;element.classList.toggle("is-active",Boolean(name)&&active);element.classList.toggle("is-muted",Boolean(name)&&!active);element.classList.toggle("is-muted",Boolean(name)&&!active);if(element.classList.contains("q-ray")){if(active){element.setAttribute("x1",element.dataset.ex1);element.setAttribute("y1",element.dataset.ey1);}else{element.setAttribute("x1",element.dataset.x1);element.setAttribute("y1",element.dataset.y1);}}});}
+            body.querySelectorAll("[data-group]").forEach(function(element){element.addEventListener("pointerenter",function(){groupHover(element.dataset.group);});element.addEventListener("pointerleave",function(){groupHover(null);});element.addEventListener("focus",function(){groupHover(element.dataset.group);});element.addEventListener("blur",function(){groupHover(null);});});
+            function drawLines(){const box=body.getBoundingClientRect(),matrix=svg.getScreenCTM();if(!matrix)return;const blocks=list.querySelectorAll(".q-app-block"),targets=[point(-90,outer),point(-180,outer),point(-270,outer)];lines.setAttribute("viewBox","0 0 "+box.width+" "+box.height);lines.setAttribute("width",box.width);lines.setAttribute("height",box.height);lines.innerHTML=mainApps.map(function(item,index){const block=blocks[index],rect=block.getBoundingClientRect(),svgPt=svg.createSVGPoint();svgPt.x=targets[index].x;svgPt.y=targets[index].y;const target=svgPt.matrixTransform(matrix),x1=rect.right-box.left,y1=rect.top+rect.height/2-box.top,x2=target.x-box.left,y2=target.y-box.top;return '<path class="q-connector" data-group="'+item.app+'" d="M '+x1+' '+y1+' L '+x2+' '+y2+'"/><circle class="q-connector-dot" cx="'+x2+'" cy="'+y2+'" r="4"/>';}).join("");lines.querySelectorAll(".q-connector").forEach(function(path){const length=path.getTotalLength();path.style.setProperty("--line-length",length);});}
+            function animateCounts(){const counters=Array.from(list.querySelectorAll(".q-count")),start=performance.now(),duration=1000,stagger=130;function step(now){let active=false;counters.forEach(function(counter,index){const delay=index*stagger,progress=Math.max(0,Math.min(1,(now-start-delay)/duration)),value=Math.round(Number(counter.dataset.value)*progress);counter.textContent=value+"%";if(progress<1)active=true;});if(active)requestAnimationFrame(step);}requestAnimationFrame(step);}
+            function updateProgress(){const rect=section.getBoundingClientRect(),vh=window.innerHeight,amount=Math.max(0,Math.min(100,(vh-rect.top)/(rect.height+vh)*100));progress.style.setProperty("--progress",amount+"%");}
+            function enter(){if(card.classList.contains("is-entered"))return;card.classList.add("is-entered");animateCounts();requestAnimationFrame(drawLines);}
+            drawLines();updateProgress();window.addEventListener("scroll",updateProgress,{passive:true});window.addEventListener("resize",drawLines,{passive:true});
+            if("ResizeObserver" in window)new ResizeObserver(drawLines).observe(body);
+            if("IntersectionObserver" in window){const observer=new IntersectionObserver(function(entries){if(entries.some(function(entry){return entry.isIntersecting;})){enter();observer.disconnect();}},{threshold:.12});observer.observe(card);}else enter();
+          })();
+        </script>
+      </article>
     </section>
 
-    <section id="horas" class="explorer-section">
-      <div class="section-shell">
-        <div class="section-heading explorer-heading">
-          <div><p class="eyebrow">03 — DISTRIBUCIÓN HORARIA</p><h2>¿Qué aparece<br><em>en cada franja?</em></h2></div>
-          <p class="section-note">La duración mostrada corresponde a toda la franja anotada, no solo a la hora seleccionada.</p>
-        </div>
-        <div class="chart-card clock-chart-card">
-          <div class="chart-title-row"><div><h3>La actividad a lo largo del día</h3><p>Media diaria de minutos registrados por hora y aplicación</p></div></div>
-          <p class="clock-selection-note">Pulsa una hora para consultar las aplicaciones y los registros de esa franja.</p>
-          <div class="clock-layout">
-            <div id="hour-clock" class="hour-clock" role="group" aria-label="Reloj interactivo de 24 horas"></div>
-            <div class="clock-detail">
-              <div class="clock-detail-heading"><div><p class="eyebrow">HORA SELECCIONADA</p><strong id="clock-hour-label">00:00 — 01:00</strong></div><span id="clock-total-average" class="clock-total-average"></span></div>
-              <p id="clock-average-label" class="clock-average-label"></p>
-              <div id="clock-app-breakdown" class="clock-app-breakdown"></div>
-              <div id="clock-app-legend" class="clock-app-legend"></div>
+    <section class="content-scroll diary-scroll tone-two" id="diario" aria-labelledby="diario-title">
+      <style>
+        #diario{--dg-ink:#151714;--dg-card:#fafaf8;--dg-line:#e1e8de;--dg-muted:#7b8378;--dg-label:104px}
+        #diario .scroll-heading{max-width:100%;margin:0 0 36px}
+        .dg-calendar{width:100%;max-width:1210px;margin:0;padding:clamp(22px,3vw,34px);border:1px solid var(--dg-line);border-radius:36px;background:var(--dg-card);box-shadow:0 30px 80px rgba(20,40,24,.07)}
+        .dg-calendar-head{display:flex;justify-content:space-between;gap:12px;color:var(--dg-muted);font:600 9px/1.3 var(--font-body);letter-spacing:.14em}
+        .dg-weekdays,.dg-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,1vw,12px)}
+        .dg-weekdays{margin:clamp(20px,3vw,30px) 0 10px;text-align:center;color:#8d948a;font:600 9px/1 var(--font-body);letter-spacing:.14em}
+        .dg-day{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-width:0;aspect-ratio:1.75;padding:clamp(8px,1.3vw,16px);border:1px solid var(--dg-line);border-radius:clamp(12px,1.7vw,20px);background:#fff;color:var(--dg-ink);text-align:left;cursor:pointer;transition:transform .25s ease,border-color .25s,box-shadow .25s}
+        .dg-day:hover,.dg-day:focus-visible{transform:translateY(-3px);border-color:var(--green-4);box-shadow:0 14px 30px rgba(51,86,58,.14);outline:none}
+        .dg-day:focus-visible{box-shadow:0 0 0 3px rgba(117,162,120,.45)}
+        .dg-num{font:700 clamp(20px,3vw,34px)/.9 var(--font-title);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+        .dg-month{position:absolute;top:clamp(9px,1.4vw,15px);right:clamp(9px,1.4vw,14px);color:var(--green-4);font:600 8px/1 var(--font-body);letter-spacing:.14em}
+        .dg-meter{width:100%;height:6px;border-radius:6px;background:#eef2eb;overflow:hidden}
+        .dg-meter i{display:block;width:var(--w);height:100%;border-radius:6px;background:var(--tone)}
+        .dg-empty{aspect-ratio:1.75}
+        .dg-legend{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:clamp(18px,2.4vw,26px);color:var(--dg-muted);font:600 8px/1 var(--font-body);letter-spacing:.14em}
+        .dg-legend span.ramp{display:flex;gap:4px}.dg-legend span.ramp i{width:22px;height:6px;border-radius:6px}
+        .dg-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .25s ease}
+        .dg-modal[hidden]{display:none}.dg-modal.is-open{opacity:1}
+        .dg-backdrop{position:absolute;inset:0;background:rgba(21,30,23,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+        .dg-panel{position:relative;width:min(100%,940px);max-height:calc(100svh - 36px);overflow:auto;padding:clamp(24px,3.4vw,44px);border-radius:40px;background:var(--dg-card);box-shadow:0 40px 120px rgba(10,24,14,.28);transform:translateY(18px) scale(.985);transition:transform .3s ease;outline:none}
+        .dg-modal.is-open .dg-panel{transform:none}
+        .dg-panel-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+        .dg-kicker{margin:0;color:var(--green-4);font:600 9px/1.3 var(--font-body);letter-spacing:.14em}
+        .dg-controls{display:flex;gap:8px}
+        .dg-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--dg-line);border-radius:50%;background:#fff;color:var(--dg-ink);font:500 18px/1 var(--font-body);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+        .dg-btn:hover:not(:disabled){background:var(--green-4);border-color:var(--green-4);color:#fff}
+        .dg-btn:disabled{opacity:.28;cursor:default}
+        .dg-btn:focus-visible{outline:3px solid rgba(117,162,120,.5);outline-offset:2px}
+        .dg-title{margin:clamp(14px,2vw,22px) 0 0;color:var(--dg-ink);font:800 clamp(30px,5vw,58px)/.95 var(--font-title);letter-spacing:-.06em}
+        .dg-stats{display:flex;flex-wrap:wrap;gap:14px clamp(28px,5vw,64px);margin:clamp(20px,3vw,30px) 0 clamp(22px,3vw,34px);padding-bottom:clamp(18px,2.4vw,26px);border-bottom:1px solid var(--dg-line)}
+        .dg-stat small{display:block;margin-bottom:7px;color:var(--dg-muted);font:600 8px/1 var(--font-body);letter-spacing:.14em}
+        .dg-stat strong{color:var(--dg-ink);font:500 clamp(22px,2.8vw,32px)/1 var(--font-body);letter-spacing:-.04em}
+        .dg-stat em{margin-left:8px;color:var(--green-4);font:500 14px var(--font-body);font-style:normal;letter-spacing:0}
+        .dg-gantt{--dg-label:116px}
+        .dg-axis,.dg-row{display:grid;grid-template-columns:var(--dg-label) minmax(0,1fr);align-items:center}
+        .dg-axis-scale{position:relative;height:22px}
+        .dg-axis-scale span{position:absolute;top:0;color:#8d948a;font:600 9px/1 var(--font-body);letter-spacing:.06em;transform:translateX(-50%)}
+        .dg-axis-scale span:first-child{transform:none}.dg-axis-scale span:last-child{transform:translateX(-100%)}
+        .dg-row{min-height:46px}
+        .dg-label{padding-right:12px;min-width:0}.dg-label strong{display:block;overflow:hidden;color:var(--dg-ink);font:600 13px/1.2 var(--font-body);text-overflow:ellipsis;white-space:nowrap}.dg-label small{display:block;margin-top:3px;color:var(--dg-muted);font:500 10px/1 var(--font-body)}
+        .dg-plot{position:relative;height:46px;border-left:1px solid var(--dg-line);border-right:1px solid var(--dg-line);background:repeating-linear-gradient(to right,transparent 0,transparent calc(12.5% - 1px),var(--dg-line) calc(12.5% - 1px),var(--dg-line) 12.5%)}
+        .dg-row+.dg-row .dg-plot{border-top:1px solid #f0f3ee}
+        .dg-seg{position:absolute;top:50%;left:var(--l);width:max(7px,var(--w));height:24px;margin-top:-12px;padding:0;border:0;border-radius:8px;background:var(--c);box-shadow:0 0 0 1.5px var(--dg-card),inset 0 0 0 1px rgba(51,86,58,.18);cursor:pointer;transform-origin:left center;animation:dg-grow .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*35ms);transition:filter .2s,transform .2s}
+        .dg-seg:hover,.dg-seg:focus-visible{filter:brightness(.88);transform:scaleY(1.18);outline:none;z-index:2}
+        .dg-seg:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--green-4)}
+        @keyframes dg-grow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+        .dg-note{margin:clamp(16px,2.4vw,24px) 0 0;color:var(--dg-muted);font:400 11px/1.5 var(--font-body)}
+        .dg-tooltip{position:fixed;z-index:1100;max-width:220px;padding:10px 13px;border-radius:12px;background:#1d2b20;color:#fff;font:500 12px/1.4 var(--font-body);pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+        .dg-tooltip[hidden]{display:none}.dg-tooltip strong{display:block;font-weight:700}.dg-tooltip span{color:#c9dcc9}
+        html.dg-lock{overflow:hidden}
+        @media(max-width:700px){
+          .dg-calendar{padding:18px 14px;border-radius:26px}
+          .dg-weekdays{font-size:8px;letter-spacing:.06em}
+          .dg-day{aspect-ratio:.82;padding:8px 7px 9px}
+          .dg-empty{aspect-ratio:.82}
+          .dg-meter{height:5px}
+          .dg-month{display:none}
+          .dg-legend{justify-content:flex-start}
+          .dg-modal{align-items:flex-end;padding:0}
+          .dg-panel{width:100%;max-height:92svh;padding:22px 18px 26px;border-radius:30px 30px 0 0}
+          .dg-gantt{--dg-label:74px}
+          .dg-label strong{font-size:12px}
+          .dg-axis-scale span:nth-child(even){display:none}
+          .dg-row{min-height:42px}.dg-plot{height:42px}
+        }
+        @media(prefers-reduced-motion:reduce){.dg-seg{animation:none}.dg-panel,.dg-modal,.dg-day{transition:none}}
+      </style>
+      <header class="scroll-heading"><p class="eyebrow">02 · DIARIO</p><h2 id="diario-title">Elige un día.</h2></header>
+      <div class="dg-calendar">
+        <div class="dg-calendar-head"><span>OCT — NOV 2026</span><span>15 DÍAS REGISTRADOS</span></div>
+        <div class="dg-weekdays" aria-hidden="true"><span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span><span>VIE</span><span>SÁB</span><span>DOM</span></div>
+        <div class="dg-grid" id="dg-grid" role="group" aria-label="Calendario de los quince días registrados"></div>
+        <div class="dg-legend" id="dg-legend"><span>MENOS USO</span><span class="ramp"></span><span>MÁS USO</span></div>
+      </div>
+      <div class="dg-modal" id="dg-modal" hidden>
+        <div class="dg-backdrop" data-dg-close></div>
+        <div class="dg-panel" id="dg-panel" role="dialog" aria-modal="true" aria-labelledby="dg-title" tabindex="-1">
+          <div class="dg-panel-top">
+            <p class="dg-kicker" id="dg-kicker"></p>
+            <div class="dg-controls">
+              <button class="dg-btn" id="dg-prev" type="button" aria-label="Día anterior">←</button>
+              <button class="dg-btn" id="dg-next" type="button" aria-label="Día siguiente">→</button>
+              <button class="dg-btn" id="dg-close" type="button" aria-label="Cerrar">×</button>
             </div>
           </div>
+          <h3 class="dg-title" id="dg-title"></h3>
+          <div class="dg-stats" id="dg-stats"></div>
+          <div class="dg-gantt" id="dg-gantt"></div>
+          <p class="dg-note">Las barras muestran la franja horaria anotada; los minutos indican el tiempo real de uso.</p>
         </div>
-        <div class="explorer-controls">
-          <p class="clock-selection-note">Más abajo aparecen los registros originales que incluyen esa hora.</p>
-          <label class="date-control">DÍA
-            <select id="date-filter" aria-label="Filtrar por día"><option value="all">Todos los días</option></select>
-          </label>
+      </div>
+      <div class="dg-tooltip" id="dg-tooltip" role="tooltip" hidden></div>
+    </section>
+
+    <section class="content-scroll hours-scroll" id="patrones" aria-labelledby="patrones-title">
+      <style>
+        #patrones{--pt-ink:#151714;--pt-card:#fafaf8;--pt-line:#e1e8de;--pt-muted:#7b8378;--pt-sage:#7f9b83}
+        #patrones .scroll-heading{max-width:100%;margin:0 0 36px}
+        #patrones .scroll-heading h2{max-width:1000px;font-size:clamp(40px,6vw,78px)}
+        .pt-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(18px,2.4vw,30px);align-items:stretch;max-width:1210px}
+        .pt-stage{position:relative;height:clamp(430px,58vh,540px);overflow:hidden;border:1px solid var(--pt-line);border-radius:40px;background:var(--pt-card);box-shadow:0 30px 80px rgba(20,40,24,.07);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+        .pt-stage.is-dragging{cursor:grabbing}
+        .pt-stage:focus-visible{box-shadow:0 0 0 3px rgba(117,162,120,.45),0 30px 80px rgba(20,40,24,.07)}
+        .pt-arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+        .pt-arc circle.ring{fill:none;stroke:#cfd9cd;stroke-width:1}
+        .pt-arc circle.dot{fill:#aebdaf}
+        .pt-arc circle.dot.is-sel{fill:var(--green-4)}
+        .pt-hours{position:absolute;inset:0;pointer-events:none}
+        .pt-hour{position:absolute;left:0;top:0;margin:0;padding:0;border:0;background:none;color:var(--pt-sage);font:800 var(--pt-big,84px)/1 var(--font-title);letter-spacing:-.05em;font-variant-numeric:tabular-nums;transform-origin:0 0;white-space:nowrap;will-change:transform,opacity;transition:color .25s}
+        .pt-hour.is-sel{color:var(--pt-ink)}
+        .pt-hours .pt-hour{pointer-events:auto;cursor:pointer}
+        .pt-info{position:absolute;left:var(--pt-info-left,260px);top:50%;right:22px;transform:translateY(-50%);pointer-events:none}
+        .pt-info-inner{animation:pt-in .45s cubic-bezier(.2,.7,.2,1) both}
+        @keyframes pt-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+        .pt-app{display:block;color:var(--pt-ink);font:700 clamp(17px,1.7vw,22px)/1.15 var(--font-body);letter-spacing:-.02em}
+        .pt-phrase{display:block;margin-top:6px;color:#667064;font:400 clamp(13px,1.2vw,15px)/1.45 var(--font-body)}
+        .pt-sub{display:block;margin-top:10px;color:var(--pt-muted);font:600 9px/1.5 var(--font-body);letter-spacing:.12em;text-transform:uppercase}
+        .pt-meter{display:block;width:min(150px,100%);height:5px;margin-top:14px;border-radius:5px;background:#e8eee5;overflow:hidden}
+        .pt-meter b{display:block;height:100%;border-radius:5px}
+        .pt-hint{position:absolute;left:clamp(18px,2.4vw,30px);bottom:clamp(16px,2vw,24px);margin:0;color:var(--pt-muted);font:600 8px/1.4 var(--font-body);letter-spacing:.14em;pointer-events:none}
+        .pt-cards{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px}
+        .pt-card{display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;padding:clamp(16px,1.8vw,22px);border:1px solid var(--pt-line);border-radius:26px;background:#fff;color:var(--pt-ink);text-align:left;cursor:pointer;transition:transform .25s ease,border-color .25s,box-shadow .25s,background .25s}
+        .pt-card:hover{transform:translateY(-2px);border-color:var(--green-3)}
+        .pt-card:focus-visible{outline:3px solid rgba(117,162,120,.5);outline-offset:2px}
+        .pt-card.is-active{border-color:var(--green-4);background:var(--pt-card);box-shadow:0 14px 34px rgba(51,86,58,.14)}
+        .pt-card-top{display:flex;justify-content:space-between;gap:10px;color:var(--green-4);font:600 9px/1 var(--font-body);letter-spacing:.14em}
+        .pt-card-top span:last-child{color:var(--pt-muted)}
+        .pt-card strong{display:block;font:800 clamp(24px,2.6vw,32px)/1 var(--font-title);letter-spacing:-.05em}
+        .pt-card small{display:block;margin-top:7px;color:var(--pt-muted);font:500 11px/1.3 var(--font-body)}
+        .pt-card-bar{display:block;height:5px;margin-top:11px;border-radius:5px;background:#e8eee5;overflow:hidden}
+        .pt-card-bar i{display:block;height:100%;border-radius:5px}
+        #patrones .data-method{max-width:1210px;margin:20px 0 0;color:var(--pt-muted);font:400 11px/1.55 var(--font-body)}
+        @media(max-width:900px){
+          .pt-wrap{grid-template-columns:1fr}
+          .pt-cards{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}
+        }
+        @media(max-width:700px){
+          .pt-stage{height:clamp(400px,62vh,480px);border-radius:30px}
+          .pt-card{padding:14px 12px;border-radius:20px;gap:10px}
+          .pt-card-top{flex-direction:column;gap:5px}
+          .pt-card strong{font-size:19px}
+          .pt-card small{font-size:10px}
+          .pt-sub{font-size:8px}
+        }
+        @media(prefers-reduced-motion:reduce){.pt-info-inner{animation:none}.pt-card{transition:none}}
+      </style>
+      <header class="scroll-heading"><p class="eyebrow">03 · PATRONES</p><h2 id="patrones-title">Lo que se repite<br>cuando creo que improviso.</h2></header>
+      <div class="pt-wrap">
+        <div class="pt-stage" id="pt-stage" tabindex="0" role="group" aria-roledescription="rueda de horas" aria-label="Rutina media de los quince días. Gira la rueda con la rueda del ratón, arrastrando o con las flechas del teclado.">
+          <svg class="pt-arc" id="pt-arc" aria-hidden="true"></svg>
+          <div class="pt-hours" id="pt-hours"></div>
+          <div class="pt-info" id="pt-info" aria-live="polite"></div>
+          <p class="pt-hint" aria-hidden="true">GIRA LA RUEDA · ARRASTRA, DESPLAZA O USA LAS FLECHAS</p>
         </div>
-        <div class="selected-hour-banner"><div><span class="eyebrow">REGISTROS · FRANJA SELECCIONADA</span><strong id="selected-hour-label">00:00 — 01:00</strong></div><span id="result-count" class="result-count"></span></div>
-        <div id="app-filter" class="app-filter" role="group" aria-label="Filtrar por aplicación"></div>
-        <div id="entry-list" class="entry-list" aria-live="polite"></div>
-        <p class="interval-note"><span aria-hidden="true">ⓘ</span> Algunas franjas abarcan varias horas o se solapan. Se muestran tal como fueron registradas; no se reparte su duración entre las horas incluidas.</p>
+        <div class="pt-cards" id="pt-cards" aria-label="Resumen por franja del día"></div>
       </div>
+      <p class="data-method">Día medio calculado con los 15 días registrados. Las franjas de varias horas se reparten por igual entre las horas que abarcan. El porcentaje es la parte de los minutos registrados en esa hora que corresponde a la app dominante.</p>
     </section>
 
-    <section id="patrones" class="apps-section section-shell">
-      <div class="section-heading">
-        <div><p class="eyebrow">04 — ALGUNOS PATRONES</p><h2>Las apps<br><em>por franja.</em></h2></div>
-        <p class="section-note">Cada entrada se agrupa por la hora a la que empieza su franja registrada. Los recuentos describen anotaciones; no reparten minutos entre las horas del intervalo.</p>
-      </div>
-      <div class="chart-card app-count-card">
-        <div class="chart-title-row"><div><h3>Registros por franja de inicio</h3><p>Aplicación indicada en cada entrada</p></div><span class="chart-key"><i class="key-multi"></i> N.º DE REGISTROS</span></div>
-        <div id="pattern-chart" class="pattern-chart"></div>
-        <div id="pattern-legend" class="pattern-legend"></div>
-      </div>
-    </section>
-
-    <section id="comportamiento" class="behavior-section section-shell">
-      <div class="section-heading">
-        <div><p class="eyebrow">05 — COMPORTAMIENTO OBSERVADO</p><h2>Algunas señales<br><em>en los registros.</em></h2></div>
-        <p class="section-note">Son patrones de las entradas anotadas. No explican por qué se usó una aplicación ni demuestran por sí solos una rutina.</p>
-      </div>
-      <div id="behavior-cards" class="behavior-cards"></div>
-    </section>
-
-    <section id="conclusiones" class="conclusions-section">
-      <div class="section-shell conclusions-grid">
-        <div><p class="eyebrow">06 — CONCLUSIONES</p><h2>Lo que permiten<br><em>decir los datos.</em></h2></div>
-        <div id="conclusion-copy" class="conclusion-copy"></div>
-      </div>
-    </section>
-
-    <section id="narrativa" class="narrative-section">
-      <div class="section-shell">
-        <div class="section-heading narrative-heading">
-          <div><p class="eyebrow">07 — NARRATIVA VISUAL</p><h2>Color, ritmo<br><em>y referentes.</em></h2></div>
-          <p class="section-note">Los registros se presentan por hora y aplicación junto con los patrones observados durante el periodo.</p>
+    <section class="content-scroll tone-two" id="tu-dia" aria-labelledby="tu-dia-title">
+      <style>
+        #tu-dia{--td-ink:#151714;--td-card:#fafaf8;--td-line:#dfe6dc;--td-muted:#7b8378}
+        #tu-dia .scroll-heading{max-width:100%;margin:0 0 36px}
+        #tu-dia .scroll-heading h2{max-width:1000px;font-size:clamp(40px,6vw,78px)}
+        .td-card{width:100%;max-width:1210px;padding:clamp(22px,3.2vw,44px);border:1px solid var(--td-line);border-radius:40px;background:var(--td-card);box-shadow:0 30px 80px rgba(20,40,24,.07)}
+        .td-card [hidden]{display:none!important}
+        .td-step+.td-step{margin-top:clamp(24px,3vw,36px)}
+        .td-label{margin:0 0 14px;color:var(--green-4);font:600 9px/1.3 var(--font-body);letter-spacing:.14em}
+        .td-chips{display:flex;flex-wrap:wrap;gap:10px}
+        .td-chips.is-nudge{animation:td-nudge .5s ease}
+        @keyframes td-nudge{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+        .td-chip{display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border:1px solid var(--td-line);border-radius:999px;background:#fff;color:var(--td-ink);font:600 13px/1 var(--font-body);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+        .td-chip i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(51,86,58,.25)}
+        .td-chip:hover{border-color:var(--green-3);transform:translateY(-1px)}
+        .td-chip[aria-pressed="true"]{border-color:var(--td-ink);background:var(--td-ink);color:#fff}
+        .td-chip.td-erase i{background:none;box-shadow:none;width:auto;height:auto;border-radius:0;font:600 15px/1 var(--font-body)}
+        .td-chip:focus-visible,.td-cell:focus-visible,.td-btn:focus-visible{outline:3px solid rgba(117,162,120,.5);outline-offset:2px}
+        .td-line{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:5px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+        .td-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;height:76px;padding:9px 0 8px;border:1px dashed #c9d4c6;border-radius:12px;background:#fff;color:var(--td-muted);cursor:pointer;touch-action:pan-y;transition:background .18s,border-color .18s,transform .18s}
+        .td-cell:hover{border-color:var(--green-4);transform:translateY(-2px)}
+        .td-cell.is-set{border:1px solid rgba(51,86,58,.28);background:var(--c);color:var(--tc)}
+        .td-code{font:700 12px/1 var(--font-body);letter-spacing:.02em;min-height:12px}
+        .td-hour{font:600 9px/1 var(--font-body);letter-spacing:.08em;opacity:.8}
+        .td-hint{margin:14px 0 0;color:var(--td-muted);font:400 12px/1.5 var(--font-body)}
+        .td-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(22px,3vw,32px);padding-top:clamp(18px,2.4vw,26px);border-top:1px solid var(--td-line)}
+        .td-count{color:var(--td-muted);font:600 9px/1 var(--font-body);letter-spacing:.14em}
+        .td-count b{color:var(--td-ink);font-weight:700}
+        .td-btn{display:inline-flex;align-items:center;justify-content:center;padding:17px 32px;border:1px solid var(--green-4);border-radius:999px;background:var(--green-4);color:#fff;font:600 11px/1 var(--font-body);letter-spacing:.18em;cursor:pointer;transition:background .2s,color .2s,transform .2s,opacity .2s}
+        .td-btn:hover:not(:disabled){background:#43654a;transform:translateY(-1px)}
+        .td-btn:disabled{opacity:.35;cursor:default}
+        .td-btn.td-ghost{background:transparent;color:var(--green-4)}
+        .td-btn.td-ghost:hover{background:var(--green-4);color:#fff}
+        .td-result{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;animation:td-fade .5s ease both}
+        @keyframes td-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+        .td-rings{width:100%;height:auto;display:block;overflow:visible}
+        .td-seg{opacity:0;animation:td-pop .45s ease both;animation-delay:calc(var(--i)*22ms)}
+        .td-seg.is-mine{animation-delay:calc(var(--i)*22ms + 260ms)}
+        @keyframes td-pop{from{opacity:0}to{opacity:1}}
+        .td-seg path{stroke:rgba(51,86,58,.22);stroke-width:1}
+        .td-seg.is-empty path{fill:#fff;stroke:#cfd9cc;stroke-dasharray:3 3}
+        .td-seg text{font:700 11px var(--font-body);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+        .td-hit{fill:transparent;cursor:pointer;outline:none}
+        .td-hit:hover,.td-hit:focus-visible{fill:rgba(21,23,20,.07);stroke:#151714;stroke-width:1.5}
+        .td-match{fill:#151714;opacity:0;animation:td-pop .4s ease both;animation-delay:calc(var(--i)*22ms + 600ms)}
+        .td-match.is-void{fill:#fff;stroke:#151714;stroke-width:1.4}
+        .td-tick{fill:#8d948a;font:600 9px var(--font-body);letter-spacing:.06em;text-anchor:middle;dominant-baseline:central}
+        .td-big{fill:#151714;font:800 62px var(--font-title);letter-spacing:-.05em;text-anchor:middle}
+        .td-big-sub{fill:#7b8378;font:600 8px var(--font-body);letter-spacing:.16em;text-anchor:middle}
+        .td-kicker{margin:0 0 12px;color:var(--green-4);font:600 9px/1.3 var(--font-body);letter-spacing:.14em}
+        .td-title{margin:0;color:var(--td-ink);font:800 clamp(28px,3.5vw,46px)/1 var(--font-title);letter-spacing:-.06em;outline:none}
+        .td-lead{margin:clamp(16px,2vw,24px) 0 0;color:var(--td-ink);font:500 clamp(18px,2vw,24px)/1.3 var(--font-body);letter-spacing:-.02em}
+        .td-facts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:#5f695d;font:400 14px/1.5 var(--font-body)}
+        .td-facts li{padding-left:16px;position:relative}.td-facts li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--green-3)}
+        .td-detail{margin:16px 0 0;color:var(--td-muted);font:600 9px/1.6 var(--font-body);letter-spacing:.12em;text-transform:uppercase}
+        .td-readout{min-height:44px;margin:20px 0 0;padding:12px 16px;border-radius:14px;background:#eef3ec;color:var(--td-ink);font:500 13px/1.45 var(--font-body)}
+        .td-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;padding:0;list-style:none;color:#5f695d;font:500 11px/1 var(--font-body)}
+        .td-legend li{display:flex;align-items:center;gap:7px}.td-legend i{width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(51,86,58,.25)}
+        .td-rings-key{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;color:var(--td-muted);font:600 9px/1 var(--font-body);letter-spacing:.14em}
+        .td-rings-key span{display:flex;align-items:center;gap:7px;white-space:nowrap}.td-rings-key i{width:22px;height:8px;border-radius:8px}
+        .td-actions{display:flex;gap:12px;margin-top:24px}
+        @media(max-width:900px){
+          .td-line{grid-template-columns:repeat(12,minmax(0,1fr))}
+          .td-result{grid-template-columns:1fr}
+          .td-rings{max-width:440px;margin:0 auto}
+        }
+        @media(max-width:560px){
+          .td-card{border-radius:28px}
+          .td-line{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+          .td-cell{height:68px}
+          .td-chip{padding:10px 14px 10px 12px;font-size:12px}
+          .td-foot{flex-direction:column;align-items:stretch}.td-foot .td-btn{width:100%}
+        }
+        @media(prefers-reduced-motion:reduce){.td-seg,.td-match,.td-result{animation:none;opacity:1}.td-cell,.td-chip{transition:none}}
+      </style>
+      <header class="scroll-heading"><p class="eyebrow">05 · TU DÍA</p><h2 id="tu-dia-title">Cuéntame tu día<br>y te cuento el mío.</h2></header>
+      <div class="td-card">
+        <div id="td-build">
+          <div class="td-step">
+            <p class="td-label">1 · ELIGE UNA APP</p>
+            <div class="td-chips" id="td-chips" role="group" aria-label="Aplicaciones"></div>
+          </div>
+          <div class="td-step">
+            <p class="td-label">2 · PINTA LAS HORAS EN LAS QUE MÁS LA USAS</p>
+            <div class="td-line" id="td-line" role="group" aria-label="Las 24 horas del día"></div>
+            <p class="td-hint" id="td-hint">Toca una hora o arrastra para pintar varias. Solo cabe una app por hora; si tocas una hora ya pintada con la misma app, se borra.</p>
+          </div>
+          <div class="td-foot">
+            <span class="td-count" id="td-count" aria-live="polite"></span>
+            <button class="td-btn" id="td-compare" type="button" disabled>COMPARAR</button>
+          </div>
         </div>
-        <div class="design-language">
-          <div class="palette-block">
-            <p class="eyebrow">PALETA DE LA WEB</p>
-            <div class="palette-swatches">
-              <span class="palette-swatch" style="--swatch:#f7f6f1"><i></i>Marfil</span>
-              <span class="palette-swatch" style="--swatch:#b7c9b2"><i></i>Salvia</span>
-              <span class="palette-swatch" style="--swatch:#345447"><i></i>Verde oscuro</span>
-              <span class="palette-swatch" style="--swatch:#d45979"><i></i>Instagram</span>
-              <span class="palette-swatch" style="--swatch:#6553a4"><i></i>TikTok</span>
-              <span class="palette-swatch" style="--swatch:#34826a"><i></i>WhatsApp</span>
-              <span class="palette-swatch" style="--swatch:#397db5"><i></i>Waze</span>
-              <span class="palette-swatch" style="--swatch:#bc7b3b"><i></i>Risk</span>
-              <span class="palette-swatch" style="--swatch:#468c9d"><i></i>Safari</span>
-              <span class="palette-swatch" style="--swatch:#b18f29"><i></i>Fotos</span>
+        <div class="td-result" id="td-result" hidden>
+          <svg class="td-rings" id="td-rings" viewBox="0 0 460 460" role="group" aria-label="Tu día y el mío en dos anillos de 24 horas"></svg>
+          <div>
+            <p class="td-kicker">RESULTADO</p>
+            <h3 class="td-title" id="td-title" tabindex="-1"></h3>
+            <p class="td-lead" id="td-lead"></p>
+            <ul class="td-facts" id="td-facts"></ul>
+            <p class="td-detail" id="td-detail"></p>
+            <p class="td-readout" id="td-readout" aria-live="polite"></p>
+            <div class="td-rings-key"><span><i style="background:#c9dd9c"></i>ANILLO EXTERIOR · TÚ</span><span><i style="background:#3a5c42"></i>ANILLO INTERIOR · YO</span></div>
+            <ul class="td-legend" id="td-legend"></ul>
+            <div class="td-actions"><button class="td-btn td-ghost" id="td-repeat" type="button">REPETIR</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="memoria" id="memoria" aria-labelledby="memoria-title">
+      <style>
+        #memoria{--mm-top:72px;--mm-ink:#151714;--mm-card:#fafaf8;--mm-line:#dfe6dc;--mm-muted:#6f776c;display:block;padding:0;background:#fff;color:var(--mm-ink)}
+        #memoria [hidden]{display:none!important}
+        .mm-head{padding:clamp(112px,14vh,150px) clamp(28px,8vw,120px) clamp(36px,5vw,64px)}
+        .mm-head h2{margin:0;color:var(--black);font:800 clamp(64px,12vw,170px)/.84 var(--font-title);letter-spacing:-.055em}
+        .mm-head p.mm-sub{max-width:560px;margin:26px 0 0;color:#555a53;font:400 clamp(15px,1.3vw,17px)/1.6 var(--font-body)}
+        .mm-nav{position:sticky;top:var(--mm-top);z-index:90;display:flex;align-items:center;gap:clamp(18px,3vw,40px);height:56px;padding:0 clamp(28px,8vw,120px);border-top:1px solid var(--mm-line);border-bottom:1px solid var(--mm-line);background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+        .mm-nav-title{flex:none;color:var(--green-4);font:700 9px/1 var(--font-body);letter-spacing:.16em}
+        .mm-nav-links{display:flex;align-items:center;gap:clamp(16px,2.6vw,38px);min-width:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+        .mm-nav-links::-webkit-scrollbar{display:none}
+        .mm-nav a{position:relative;padding:20px 0;color:#282a27;font:600 9px/1 var(--font-body);letter-spacing:.12em;text-decoration:none;transition:color .2s}
+        .mm-nav a::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:1.5px;background:var(--green-4);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+        .mm-nav a:hover,.mm-nav a.is-active{color:var(--green-4)}
+        .mm-nav a.is-active::after{transform:scaleX(1)}
+        .mm-block{padding:clamp(80px,11vw,140px) clamp(28px,8vw,120px);scroll-margin-top:56px;background:#fff}
+        .mm-block.alt{background:#f4f6f1}
+        .mm-kicker{display:block;margin:0 0 22px;color:var(--green-4);font:600 9px/1.3 var(--font-body);letter-spacing:.14em}
+        .mm-title{margin:0 0 clamp(24px,3vw,36px);color:var(--black);font:800 clamp(34px,5vw,66px)/.95 var(--font-title);letter-spacing:-.055em}
+        .mm-body{max-width:720px;margin:0 0 16px;color:#3b403a;font:400 clamp(15px,1.3vw,17px)/1.65 var(--font-body)}
+        .mm-label{margin:0 0 14px;color:var(--green-4);font:600 9px/1.3 var(--font-body);letter-spacing:.14em}
+        .mm-block :focus-visible{outline:3px solid rgba(117,162,120,.55);outline-offset:3px}
+
+        /* 1 · Pregunta */
+        #mm-pregunta{text-align:center;min-height:calc(100svh - 128px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+        #mm-pregunta .mm-question{max-width:1120px;margin:0 auto;color:var(--black);font:800 clamp(38px,6.4vw,92px)/.96 var(--font-title);letter-spacing:-.055em}
+        #mm-pregunta .mm-body{max-width:760px;margin:clamp(28px,4vw,48px) auto 0}
+        .mm-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:clamp(28px,4vw,44px) 0 0;padding:0;list-style:none}
+        .mm-facts li{padding:10px 16px;border:1px solid var(--mm-line);border-radius:999px;background:#fff;color:#454b43;font:600 10px/1 var(--font-body);letter-spacing:.1em}
+        .mm-facts b{color:var(--green-4);font-weight:700}
+
+        /* 2 · Referentes */
+        .mm-refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,26px);margin:0;padding:0;list-style:none}
+        .mm-ref{display:flex;flex-direction:column;min-width:0;border:1px solid var(--mm-line);border-radius:28px;background:#fff;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
+        .mm-ref:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(20,40,24,.1)}
+        .mm-ref-body{display:flex;flex:1;flex-direction:column;padding:clamp(20px,2vw,26px)}
+        .mm-ref-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:clamp(20px,2vw,26px) clamp(20px,2vw,26px) 0}
+        .mm-ref-num{color:var(--green-3);font:800 clamp(48px,5vw,68px)/.85 var(--font-title);letter-spacing:-.06em}
+        .mm-ref-dom{color:var(--mm-muted);font:600 9px/1.3 var(--font-body);letter-spacing:.12em;text-transform:uppercase}
+        .mm-ref-body{padding-top:clamp(18px,2vw,24px)!important}
+        .mm-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+        .mm-tags li{padding:6px 10px;border-radius:999px;background:#edf2ea;color:var(--green-4);font:600 8px/1 var(--font-body);letter-spacing:.12em}
+        .mm-ref h3{margin:0 0 4px;color:var(--black);font:800 clamp(20px,1.8vw,24px)/1.05 var(--font-title);letter-spacing:-.04em}
+        .mm-ref-by{margin:0 0 16px;color:var(--mm-muted);font:500 12px/1.4 var(--font-body)}
+        .mm-ref p.mm-ref-text{margin:0 0 20px;color:#3b403a;font:400 14px/1.6 var(--font-body)}
+        .mm-ref .mm-ref-text b{display:block;margin-bottom:6px;color:var(--green-4);font:600 8px/1.3 var(--font-body);letter-spacing:.14em}
+        .mm-link{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:auto;padding:14px 22px;border:1px solid var(--green-4);border-radius:10px;background:var(--green-4);color:#fffefa;font:500 10px/1 Montserrat,"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-decoration:none;transition:background .2s,transform .2s}
+        .mm-link:hover{background:#496b43;transform:translateY(-2px)}
+
+        /* 3 · Datos */
+        .mm-data-intro{max-width:760px}
+        .mm-st{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:clamp(40px,5vw,64px)}
+        .mm-phone{position:relative;width:100%;max-width:380px;padding:11px;border-radius:52px;background:#0f110f;box-shadow:0 40px 90px rgba(10,24,14,.28)}
+        .mm-screen{position:relative;min-height:640px;padding:44px 14px 22px;border-radius:42px;background:#f2f3f0;overflow:hidden}
+        .mm-screen::before{content:"";position:absolute;top:11px;left:50%;width:92px;height:26px;border-radius:20px;background:#0f110f;transform:translateX(-50%)}
+        .mm-st-head{margin:0 0 12px;text-align:center;color:#151714;font:600 15px/1 var(--font-body)}
+        .mm-st>*{min-width:0}.mm-strip{min-width:0;display:flex;gap:3px;margin:0 0 14px;padding:2px 0 6px;overflow-x:auto;scrollbar-width:none}
+        .mm-strip::-webkit-scrollbar{display:none}
+        .mm-strip button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:38px;padding:8px 0;border:0;border-radius:12px;background:none;color:#8a8f86;font:600 9px/1 var(--font-body);cursor:pointer;transition:background .2s,color .2s}
+        .mm-strip button b{color:#151714;font:600 14px/1 var(--font-body)}
+        .mm-strip button[aria-pressed="true"]{background:var(--green-4);color:#e6efe5}
+        .mm-strip button[aria-pressed="true"] b{color:#fff}
+        .mm-st-card{margin:0 0 12px;padding:16px 14px 14px;border-radius:20px;background:#fff}
+        .mm-st-kicker{margin:0;color:#8a8f86;font:600 9px/1.3 var(--font-body);letter-spacing:.1em;text-transform:uppercase}
+        .mm-st-total{margin:6px 0 2px;color:#151714;font:700 34px/1 var(--font-title);letter-spacing:-.04em}
+        .mm-st-sub{margin:0 0 8px;color:#8a8f86;font:500 11px/1.4 var(--font-body)}
+        .mm-st-clear{margin:0;padding:0;border:0;background:none;color:var(--green-4);font:600 11px/1 var(--font-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+        .mm-chart{display:block;width:100%;height:auto;overflow:visible}
+        .mm-chart .bar{transition:fill .25s,opacity .25s}
+        .mm-chart .hit{fill:transparent;cursor:pointer;outline:none}
+        .mm-chart .hit:focus-visible{stroke:#53785a;stroke-width:1.5}
+        .mm-chart text{fill:#8a8f86;font:500 9px var(--font-body)}
+        .mm-list{margin:0;padding:0;list-style:none}
+        .mm-list li+li{border-top:1px solid #eef0ec}
+        .mm-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;padding:9px 0;border:0;background:none;text-align:left;cursor:pointer;transition:opacity .2s}
+        .mm-row.is-dim{opacity:.35}
+        .mm-ico{grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--c);color:var(--tc);font:700 10px/1 var(--font-body)}
+        .mm-row strong{color:#151714;font:600 13px/1.2 var(--font-body)}
+        .mm-row em{color:#8a8f86;font:500 12px/1 var(--font-body);font-style:normal;font-variant-numeric:tabular-nums}
+        .mm-row i{grid-column:2/4;display:block;height:4px;border-radius:4px;background:#e9ece6;overflow:hidden}.mm-row i b{display:block;height:100%;border-radius:4px;background:var(--c)}
+        .mm-st-empty{margin:8px 0;color:#8a8f86;font:500 12px/1.4 var(--font-body)}
+        .mm-st-side h3{margin:0 0 14px;color:var(--black);font:800 clamp(22px,2.2vw,28px)/1.05 var(--font-title);letter-spacing:-.045em}
+        .mm-steps{margin:0 0 28px;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+        .mm-steps li{position:relative;padding-left:44px;color:#3b403a;font:400 15px/1.5 var(--font-body);counter-increment:s}
+        .mm-steps li::before{content:counter(s);position:absolute;left:0;top:-2px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#edf2ea;color:var(--green-4);font:700 12px/1 var(--font-body)}
+        .mm-note{max-width:520px;margin:0;color:var(--mm-muted);font:400 12px/1.6 var(--font-body)}
+        .mm-days{margin-top:clamp(48px,6vw,80px);padding:clamp(22px,3vw,40px);border:1px solid var(--mm-line);border-radius:32px;background:var(--mm-card)}
+        .mm-days-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+        .mm-days-top h3{margin:0;color:var(--black);font:800 clamp(22px,2.4vw,30px)/1 var(--font-title);letter-spacing:-.045em}
+        .mm-days-top p{margin:0;color:var(--mm-muted);font:600 9px/1.4 var(--font-body);letter-spacing:.12em}
+        .mm-bars{position:relative;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(4px,.8vw,12px);align-items:end;height:240px;border-bottom:1px solid var(--mm-line)}
+        .mm-avg{position:absolute;left:0;right:0;border-top:1px dashed var(--green-3);pointer-events:none}
+        .mm-avg span{position:absolute;right:0;bottom:4px;padding:2px 6px;background:var(--mm-card);color:var(--green-4);font:600 9px/1.2 var(--font-body);letter-spacing:.08em}
+        .mm-bar{position:relative;height:100%;display:flex;align-items:flex-end;padding:0;border:0;background:none;cursor:pointer}
+        .mm-bar i{display:block;width:100%;height:var(--h);border-radius:8px 8px 0 0;background:var(--green-2);transition:background .25s,opacity .25s,transform .25s;transform-origin:bottom}
+        .mm-bar:hover i{background:var(--green-3)}
+        .mm-bar[aria-pressed="true"] i{background:var(--green-4)}
+        .mm-bar span{position:absolute;left:50%;bottom:calc(var(--h) + 6px);transform:translateX(-50%);color:var(--mm-ink);font:600 10px/1 var(--font-body);white-space:nowrap;opacity:0;transition:opacity .2s}
+        .mm-bar:hover span,.mm-bar[aria-pressed="true"] span{opacity:1}
+        .mm-xl{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(4px,.8vw,12px);margin-top:10px}
+        .mm-xl span{text-align:center;color:var(--mm-muted);font:600 9px/1.3 var(--font-body);letter-spacing:.04em}
+
+        /* 4 · Narrativa */
+        .mm-sub-title{margin:clamp(56px,7vw,96px) 0 clamp(22px,3vw,32px);padding-top:22px;border-top:1px solid var(--mm-line);color:var(--black);font:800 clamp(24px,2.6vw,34px)/1 var(--font-title);letter-spacing:-.045em}
+        .mm-sub-title:first-of-type{margin-top:0}
+        .mm-tile{padding:clamp(22px,3.4vw,52px);border:1px solid var(--mm-line);border-radius:36px;background:var(--mm-card);box-shadow:0 30px 80px rgba(20,40,24,.06)}
+        .mm-spec-title{margin:0;color:var(--black);word-break:break-word}
+        .mm-spec-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:16px 0 0;color:var(--mm-muted);font:600 9px/1.4 var(--font-body);letter-spacing:.12em;text-transform:uppercase}
+        .mm-spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin-top:clamp(28px,3.6vw,48px);padding-top:clamp(22px,3vw,34px);border-top:1px solid var(--mm-line)}
+        .mm-spec-item .mm-spec-sample{display:block;margin:0 0 12px;color:var(--black);overflow-wrap:anywhere}
+        .mm-label-gap{margin:clamp(30px,3.6vw,48px) 0 14px}
+        .mm-palette{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+        .mm-sw{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;width:100%;min-height:118px;padding:12px;border:1px solid rgba(21,23,20,.1);border-radius:16px;background:var(--c);color:var(--tc);text-align:left;font:600 9px/1.3 var(--font-body);letter-spacing:.08em;cursor:pointer;transition:transform .2s}
+        .mm-sw:hover{transform:translateY(-3px)}
+        .mm-sw b{font-weight:700;font-size:10px;letter-spacing:.1em}
+        .mm-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+        .mm-b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--green-4);border-radius:10px;background:var(--green-4);color:#fffefa;font:500 10px/1 Montserrat,"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;cursor:default}
+        .mm-b.pill{border-radius:999px;padding:0 30px;font:600 11px/1 var(--font-body);letter-spacing:.18em}
+        .mm-b.ghost{background:transparent;color:var(--green-4)}
+        .mm-b.chip{min-height:0;padding:11px 18px;border-color:var(--mm-line);border-radius:999px;background:#fff;color:var(--mm-ink);font:600 13px/1 var(--font-body);letter-spacing:0}
+        .mm-b.chip.on{border-color:var(--mm-ink);background:var(--mm-ink);color:#fff}
+        .mm-b.menu{min-height:0;padding:0;border:0;background:none;color:#282a27;font:600 10px/1 var(--font-body);letter-spacing:.08em;border-bottom:1.5px solid var(--green-4)}
+        .mm-mood{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+        .mm-mood figure{position:relative;margin:0;height:clamp(230px,24vw,320px);overflow:hidden;border:1px solid var(--mm-line);border-radius:22px;background:#f4f6f1}
+        .mm-mood figure svg{display:block;width:100%;height:100%;padding:10px 10px 36px}
+        .mm-mood figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:#151714;font:600 8px/1.3 var(--font-body);letter-spacing:.12em}
+        .mm-qa{border-top:1px solid #151714}
+        .mm-q{border-bottom:1px solid #151714}
+        .mm-q h3{margin:0}
+        .mm-q-btn{display:grid;grid-template-columns:clamp(46px,6vw,90px) minmax(0,1fr) 44px;align-items:center;gap:8px;width:100%;min-height:clamp(120px,17vh,170px);padding:18px 0;border:0;background:none;color:var(--black);text-align:left;cursor:pointer;transition:color .3s,padding .3s}
+        .mm-q-n{color:var(--green-4);font:600 11px/1 var(--font-body);letter-spacing:.14em}
+        .mm-q-t{font:800 clamp(32px,5.6vw,84px)/.98 var(--font-title);letter-spacing:-.055em}
+        .mm-q-i{position:relative;width:34px;height:34px;justify-self:end}
+        .mm-q-i::before,.mm-q-i::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:2px;background:currentColor;transform:translate(-50%,-50%);transition:transform .4s ease}
+        .mm-q-i::after{transform:translate(-50%,-50%) rotate(90deg)}
+        .mm-q-btn:hover{color:var(--green-4);padding-left:10px}
+        .mm-q-btn[aria-expanded="true"]{color:var(--green-4)}
+        .mm-q-btn[aria-expanded="true"] .mm-q-i::after{transform:translate(-50%,-50%) rotate(0)}
+        .mm-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+        .mm-q.is-open .mm-a{grid-template-rows:1fr}
+        .mm-a>div{min-height:0;overflow:hidden;padding-left:clamp(54px,6.8vw,98px)}
+        .mm-a p{max-width:760px;margin:0 0 clamp(28px,4vh,48px);color:#2f342d;font:400 clamp(17px,1.7vw,22px)/1.55 var(--font-body)}
+        .mm-a p+p{margin-top:-14px;color:var(--mm-muted);font-size:clamp(14px,1.2vw,16px)}
+
+        /* 5 · Valores */
+        .mm-values{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+        .mm-drum-wrap{position:relative;--ih:76px;--dh:400px}
+        .mm-drum{position:relative;height:var(--dh);padding-block:calc((var(--dh) - var(--ih))/2);overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;perspective:900px;outline:none;cursor:grab;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 24%,#000 76%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 24%,#000 76%,transparent 100%)}
+        .mm-drum::-webkit-scrollbar{display:none}
+        .mm-drum.is-dragging{cursor:grabbing;scroll-snap-type:none}
+        .mm-drum:focus-visible{box-shadow:0 0 0 3px rgba(117,162,120,.45);border-radius:24px}
+        .mm-vi{display:flex;align-items:center;height:var(--ih);scroll-snap-align:center;color:var(--black);font:800 clamp(38px,5.4vw,72px)/1 var(--font-title);letter-spacing:-.05em;transform-origin:center;will-change:transform,opacity,filter;user-select:none;-webkit-user-select:none;cursor:pointer}
+        .mm-drum-sel{position:absolute;left:0;right:0;top:50%;height:var(--ih);margin-top:calc(var(--ih)/-2);border-top:1px solid var(--green-3);border-bottom:1px solid var(--green-3);pointer-events:none}
+        .mm-vinfo{min-height:220px}
+        .mm-vinfo-n{margin:0 0 18px;color:var(--green-4);font:600 11px/1 var(--font-body);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+        .mm-vinfo h3{margin:0 0 16px;color:var(--black);font:800 clamp(28px,3.4vw,46px)/1 var(--font-title);letter-spacing:-.05em}
+        .mm-vinfo p{max-width:440px;margin:0;color:#3b403a;font:400 clamp(16px,1.5vw,19px)/1.6 var(--font-body)}
+        .mm-vinfo-in{animation:mm-in .45s cubic-bezier(.2,.7,.2,1) both}
+        @keyframes mm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+        /* 6 · Tono */
+        .mm-mixer{padding:clamp(22px,3.4vw,48px);border-radius:36px;background:#10130f;color:#e8efe6;box-shadow:0 40px 90px rgba(10,24,14,.28);transition:box-shadow .6s}
+        .mm-mixer.is-done{box-shadow:0 40px 90px rgba(10,24,14,.28),0 0 0 1.5px var(--green-1),0 0 80px rgba(194,217,195,.28)}
+        .mm-mixer-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,38px);font:600 9px/1.4 var(--font-body);letter-spacing:.14em;color:#9bab9a}
+        .mm-mixer-top b{color:var(--green-1);font-weight:700}
+        .mm-chs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,28px)}
+        .mm-ch{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px 6px 16px;border:1px solid #232a22;border-radius:22px;background:#151a14;transition:border-color .3s,background .3s}
+        .mm-ch.is-locked{border-color:var(--green-3);background:#18211a}
+        .mm-pole{min-height:22px;color:#9bab9a;font:600 8px/1.3 var(--font-body);letter-spacing:.14em;text-align:center}
+        .mm-fader{position:relative;display:flex;justify-content:center;width:100%;height:clamp(240px,34vh,320px);touch-action:none;cursor:pointer}
+        .mm-leds{position:absolute;left:calc(50% - 40px);top:0;bottom:0;display:flex;flex-direction:column-reverse;justify-content:space-between;width:10px}
+        .mm-leds i{display:block;height:4px;border-radius:2px;background:#222a21;transition:background .15s,box-shadow .15s}
+        .mm-leds i.on{background:var(--green-3)}
+        .mm-ch.is-locked .mm-leds i.on{background:var(--green-1);box-shadow:0 0 8px rgba(194,217,195,.7)}
+        .mm-slot{position:absolute;top:0;bottom:0;left:50%;width:8px;margin-left:-4px;border-radius:6px;background:#050705;box-shadow:inset 0 0 0 1px #2a3329}
+        .mm-ticks{position:absolute;top:0;bottom:0;left:calc(50% + 14px);width:10px;background:repeating-linear-gradient(to bottom,#3a4538 0 1px,transparent 1px calc(100%/10))}
+        .mm-knob{position:absolute;left:50%;width:56px;height:30px;margin:-15px 0 0 -28px;border:1px solid #3a4538;border-radius:8px;background:linear-gradient(#303a2f,#1c231b);box-shadow:0 6px 14px rgba(0,0,0,.5);cursor:grab;touch-action:none;transition:box-shadow .25s,border-color .25s}
+        .mm-knob::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:2px;margin-top:-1px;background:#c9d3c8;border-radius:2px;transition:background .25s}
+        .mm-knob:active{cursor:grabbing}
+        .mm-ch.is-locked .mm-knob{border-color:var(--green-1);box-shadow:0 0 0 2px rgba(194,217,195,.35),0 0 24px rgba(194,217,195,.55)}
+        .mm-ch.is-locked .mm-knob::after{background:var(--green-1)}
+        .mm-read{min-height:34px;text-align:center;font:600 9px/1.5 var(--font-body);letter-spacing:.12em;color:#9bab9a}
+        .mm-read b{display:block;color:#e8efe6;font:700 15px/1.2 var(--font-body);letter-spacing:0}
+        .mm-ch.is-locked .mm-read{color:var(--green-1)}
+        .mm-result{margin:clamp(22px,3vw,34px) 0 0;padding-top:clamp(18px,2.4vw,26px);border-top:1px solid #232a22;min-height:64px;color:#9bab9a;font:400 clamp(15px,1.4vw,18px)/1.55 var(--font-body)}
+        .mm-result strong{display:block;margin-bottom:6px;color:var(--green-1);font:800 clamp(22px,2.6vw,34px)/1.05 var(--font-title);letter-spacing:-.04em}
+        .mm-result.is-done{animation:mm-in .6s ease both;color:#e8efe6}
+
+        @media(max-width:1000px){
+          .mm-mood{grid-template-columns:1fr 1fr}
+          .mm-refs{grid-template-columns:repeat(2,minmax(0,1fr))}
+          .mm-st{grid-template-columns:minmax(0,1fr)}
+          .mm-phone{margin:0 auto}
+          .mm-spec-grid{grid-template-columns:1fr 1fr}
+          .mm-palette{grid-template-columns:repeat(4,minmax(0,1fr))}
+          .mm-values{grid-template-columns:1fr}
+        }
+        @media(max-width:700px){
+          #memoria{--mm-top:72px}
+          .mm-nav-title{display:none}
+          .mm-refs{grid-template-columns:1fr}
+          .mm-spec-grid{grid-template-columns:1fr}
+          .mm-palette{grid-template-columns:repeat(2,minmax(0,1fr))}
+          .mm-mood{grid-template-columns:1fr}
+          .mm-days{padding:20px 14px}.mm-bars{height:190px}
+          .mm-xl span{font-size:8px}
+          .mm-q-btn{grid-template-columns:38px minmax(0,1fr) 30px}
+          .mm-chs{gap:6px}.mm-ch{padding:14px 2px 12px;border-radius:16px}
+          .mm-knob{width:44px;margin-left:-22px}
+          .mm-leds{left:calc(50% - 32px)}
+          .mm-pole{font-size:7px;letter-spacing:.06em}
+          .mm-read{font-size:7px;letter-spacing:.06em}.mm-read b{font-size:9px;letter-spacing:0}
+        }
+        @media(max-width:600px){#memoria{--mm-top:94px}}
+        @media(prefers-reduced-motion:reduce){.mm-a,.mm-vinfo-in,.mm-result.is-done,.mm-ref,.mm-q-btn{animation:none;transition:none}}
+      </style>
+
+      <header class="mm-head">
+        <p class="eyebrow">06 · MEMORIA</p>
+        <h2 id="memoria-title">Memoria.</h2>
+        <p class="mm-sub">La pregunta, los referentes, los datos y las decisiones de estilo detrás de esta web.</p>
+      </header>
+
+      <nav class="mm-nav" id="mm-nav" aria-label="Apartados de la memoria">
+        <span class="mm-nav-title">MEMORIA</span>
+        <div class="mm-nav-links">
+          <a href="#mm-pregunta">PREGUNTA</a>
+          <a href="#mm-referentes">REFERENTES</a>
+          <a href="#mm-datos">DATOS</a>
+          <a href="#mm-narrativa">NARRATIVA</a>
+          <a href="#mm-valores">VALORES</a>
+          <a href="#mm-tono">TONO</a>
+        </div>
+      </nav>
+
+      <div class="mm-block" id="mm-pregunta">
+        <span class="mm-kicker">01 · PREGUNTA DE INVESTIGACIÓN</span>
+        <h3 class="mm-question">¿Cómo se distribuye mi actividad digital en función de la hora del día?</h3>
+        <p class="mm-body">Este proyecto analiza cómo se distribuye mi actividad digital en función de la hora del día, a partir de la recopilación de datos de uso de mi teléfono móvil durante 15 días. Mediante la clasificación del tiempo dedicado a cada aplicación y su distribución en diferentes franjas horarias, busco identificar patrones de comportamiento y observar cómo varían mis hábitos digitales a lo largo de la jornada. El objetivo es descubrir qué aplicaciones predominan en cada momento del día, cuándo concentro mayor actividad y cómo cambia mi consumo digital desde que empieza el día hasta que termina.</p>
+        <ul class="mm-facts" aria-label="Datos del proyecto">
+          <li><b data-mm-fact="days">15</b> DÍAS</li>
+          <li>20 OCT — 3 NOV 2026</li>
+          <li><b data-mm-fact="records">120</b> REGISTROS</li>
+          <li><b data-mm-fact="apps">7</b> APLICACIONES</li>
+        </ul>
+      </div>
+
+      <div class="mm-block alt" id="mm-referentes">
+        <span class="mm-kicker">02 · REFERENTES</span>
+        <h3 class="mm-title">De dónde viene<br>lo que ves.</h3>
+        <p class="mm-body">Webs y proyectos que me han servido para decidir cómo mostrar los datos, cómo contarlos y cómo hacer que se puedan tocar.</p>
+        <ul class="mm-refs" style="margin-top:clamp(32px,4vw,52px)">
+          <li class="mm-ref">
+            <div class="mm-ref-top"><span class="mm-ref-num">01</span><span class="mm-ref-dom">informationisbeautiful.net</span></div>
+            <div class="mm-ref-body">
+              <ul class="mm-tags"><li>COLOR</li><li>JERARQUÍA</li><li>GRÁFICOS</li></ul>
+              <h3>What is Buddhism?</h3><p class="mm-ref-by">Information is Beautiful</p>
+              <p class="mm-ref-text"><b>POR QUÉ ES UN REFERENTE</b>Me sirve para asignar colores, establecer una jerarquía visual clara, agrupar la información y expresar los datos mediante gráficos.</p>
+              <a class="mm-link" href="https://informationisbeautiful.net/visualizations/buddhism-explained-key-beliefs-samsara-nirvana-dependent-origination-enlightenment-jhanas/" target="_blank" rel="noopener noreferrer">VER LA WEB <span aria-hidden="true">→</span></a>
             </div>
-          </div>
-          <div class="type-block">
-            <p class="eyebrow">TIPOGRAFÍAS</p>
-            <p class="type-sample type-display">Archivo Black <small>TÍTULOS</small></p>
-            <p class="type-sample type-body">DM Sans Regular <small>CUERPO</small></p>
-            <p class="type-sample type-label">DM Mono Medium <small>ETIQUETAS</small></p>
-          </div>
-        </div>
+          </li>
+          <li class="mm-ref">
+            <div class="mm-ref-top"><span class="mm-ref-num">02</span><span class="mm-ref-dom">timemd.app</span></div>
+            <div class="mm-ref-body">
+              <ul class="mm-tags"><li>APPS</li><li>FRANJAS HORARIAS</li><li>COMPARACIONES</li></ul>
+              <h3 style="margin-bottom:16px">TimeMD App</h3>
+              <p class="mm-ref-text"><b>POR QUÉ ES UN REFERENTE</b>Muestra aplicaciones, duraciones, franjas temporales, totales y comparaciones: justo lo que quiero enseñar con mis registros.</p>
+              <a class="mm-link" href="https://timemd.app" target="_blank" rel="noopener noreferrer">VER LA WEB <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li class="mm-ref">
+            <div class="mm-ref-top"><span class="mm-ref-num">03</span><span class="mm-ref-dom">apple.com</span></div>
+            <div class="mm-ref-body">
+              <ul class="mm-tags"><li>IMAGEN</li><li>TEXTO BREVE</li><li>ESPACIO</li><li>TRANSICIONES</li></ul>
+              <h3 style="margin-bottom:16px">Apple</h3>
+              <p class="mm-ref-text"><b>POR QUÉ ES UN REFERENTE</b>Me inspira por sus imágenes protagonistas, sus textos breves, el espacio visual que dejan y la suavidad de sus transiciones.</p>
+              <a class="mm-link" href="https://www.apple.com" target="_blank" rel="noopener noreferrer">VER LA WEB <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <!-- AÑADIR AQUÍ LOS NUEVOS REFERENTES (copia un <li class="mm-ref"> y cambia número, textos y enlace) -->
+        </ul>
+      </div>
 
-        <div class="reference-intro"><p class="eyebrow">REFERENTES</p></div>
-        <div class="reference-journey">
-          <div class="reference-sticky">
-            <article class="reference-card" aria-live="polite">
-              <div class="reference-image-wrap"><img id="reference-image" src="buddhism.png" alt="Infografía Enlightenment del referente What is Buddhism? de Information is Beautiful"></div>
-              <div class="reference-copy">
-                <span id="reference-index" class="eyebrow">REFERENTE</span>
-                <h3 id="reference-title">What is Buddhism? · Information is Beautiful</h3>
-                <p id="reference-description">Explica las principales creencias, conceptos y enseñanzas del budismo mediante una infografía visual.</p>
-                <h4>Qué tomo</h4>
-                <ul id="reference-takeaways"><li>Un color diferente para cada aplicación.</li><li>Jerarquía visual para destacar los datos.</li><li>Información agrupada e infografías con datos y porcentajes.</li></ul>
-                <a id="reference-link" class="reference-link" href="https://informationisbeautiful.net/visualizations/buddhism-explained-key-beliefs-samsara-nirvana-dependent-origination-enlightenment-jhanas/" target="_blank" rel="noopener">Ver referente ↗</a>
-                <div id="reference-dots" class="reference-dots" aria-label="Referente actual"><span class="active"></span><span></span><span></span></div>
+      <div class="mm-block" id="mm-datos">
+        <span class="mm-kicker">03 · LOS DATOS</span>
+        <h3 class="mm-title">Qué datos necesitaba<br>y cómo los conseguí.</h3>
+        <div class="mm-data-intro">
+          <p class="mm-body">Para responder a la pregunta necesitaba saber a qué horas uso el móvil y qué aplicaciones uso en cada hora. Por eso, durante 15 días, del 20 de octubre al 3 de noviembre de 2026, registré mi uso hora a hora.</p>
+          <p class="mm-body">La fuente es <strong>Tiempo de uso</strong>, en los Ajustes del iPhone. Como no pude descargar esos datos, fui anotándolos a mano en un diario y después los pasé a una base de datos: <b data-mm-fact="records">120</b> registros con la aplicación, la franja horaria y los minutos de uso, más el total de cada día.</p>
+          <p class="mm-body">Cuando una franja abarca varias horas, reparto sus minutos por igual entre ellas. Algunas franjas anotadas se solapan y las conservo tal como las anoté.</p>
+        </div>
+        <div class="mm-st">
+          <div class="mm-phone" aria-label="Reproducción de la pantalla Tiempo de uso del iPhone con mis datos">
+            <div class="mm-screen">
+              <p class="mm-st-head">Tiempo de uso</p>
+              <div class="mm-strip" id="mm-strip" role="group" aria-label="Elige un día"></div>
+              <div class="mm-st-card">
+                <p class="mm-st-kicker" id="mm-st-kicker"></p>
+                <p class="mm-st-total" id="mm-st-total"></p>
+                <p class="mm-st-sub" id="mm-st-sub"></p>
+                <svg class="mm-chart" id="mm-chart" viewBox="0 0 330 158" role="group" aria-label="Uso por horas del día seleccionado"></svg>
               </div>
-            </article>
+              <div class="mm-st-card">
+                <p class="mm-st-kicker" id="mm-st-list-title">APLICACIONES MÁS USADAS</p>
+                <ul class="mm-list" id="mm-st-list"></ul>
+              </div>
+            </div>
           </div>
-          <div class="reference-scroll-steps" aria-hidden="true"><div class="reference-scroll-step" data-reference="0"></div><div class="reference-scroll-step" data-reference="1"></div><div class="reference-scroll-step" data-reference="2"></div></div>
+          <div class="mm-st-side">
+            <h3>Pruébalo con mis datos</h3>
+            <ol class="mm-steps">
+              <li>Elige un día en la tira superior.</li>
+              <li>Toca una barra para ver qué usé en esa hora.</li>
+              <li>Toca una aplicación para resaltarla en el gráfico.</li>
+            </ol>
+            <p class="mm-note">Es una reproducción con mis datos, no una captura. Las barras recogen las franjas que anoté en el diario; el total del día es el que marcaba Tiempo de uso.</p>
+          </div>
+        </div>
+        <div class="mm-days">
+          <div class="mm-days-top"><h3>Los 15 días</h3><p id="mm-days-sub">TIEMPO DE USO TOTAL POR DÍA</p></div>
+          <div class="mm-bars" id="mm-bars" role="group" aria-label="Tiempo de uso total de cada día"></div>
+          <div class="mm-xl" id="mm-xl" aria-hidden="true"></div>
         </div>
       </div>
-    </section>
 
-    <section id="metodo" class="method-section">
-      <div class="section-shell method-grid">
-        <div><p class="eyebrow">NOTAS DE LECTURA</p><h2>Cómo leer<br><em>el registro.</em></h2></div>
-        <div class="method-copy">
-          <p>Los registros se transcribieron desde “Tiempo de uso” en Ajustes del iPhone. El periodo cubre del 20 de octubre al 3 de noviembre de 2026.</p>
-          <p>El conjunto contiene 120 entradas de aplicación y franja horaria, junto con 15 totales diarios.</p>
-          <p>Para el reloj, la duración de cada registro se reparte por igual entre las horas que abarca y luego se promedia entre los 15 días. El registro original da los minutos de la franja completa. Varias aplicaciones pueden aparecer durante una misma hora.</p>
+      <div class="mm-block alt" id="mm-narrativa">
+        <span class="mm-kicker">04 · NARRATIVA</span>
+        <h3 class="mm-title">Cómo se ve<br>y cómo se cuenta.</h3>
+
+        <h4 class="mm-sub-title">Estilo</h4>
+        <div class="mm-tile" id="mm-tile">
+          <p class="mm-label">TÍTULO · TAMAÑO REAL</p>
+          <p class="mm-spec-title" id="mm-spec-title">Akzidenz-Grotesk</p>
+          <p class="mm-spec-meta" id="mm-spec-title-meta"></p>
+          <div class="mm-spec-grid">
+            <div class="mm-spec-item"><p class="mm-label">MENÚ</p><span class="mm-spec-sample" id="mm-spec-menu">15 DÍAS · DIARIO · PATRONES</span><p class="mm-spec-meta" id="mm-spec-menu-meta"></p></div>
+            <div class="mm-spec-item"><p class="mm-label">ETIQUETAS Y BOTONES</p><span class="mm-spec-sample" id="mm-spec-label">EMPEZAR →</span><p class="mm-spec-meta" id="mm-spec-label-meta"></p></div>
+            <div class="mm-spec-item"><p class="mm-label">TEXTO DE EXPLICACIÓN</p><span class="mm-spec-sample" id="mm-spec-body">Quince días de mi vida digital, hora a hora.</span><p class="mm-spec-meta" id="mm-spec-body-meta"></p></div>
+          </div>
+          <p class="mm-label mm-label-gap">PALETA DE COLORES</p>
+          <ul class="mm-palette" id="mm-palette" aria-label="Paleta de colores"></ul>
+          <p class="mm-label mm-label-gap">BOTONES</p>
+          <div class="mm-buttons" aria-hidden="true">
+            <span class="mm-b">EMPEZAR →</span>
+            <span class="mm-b pill">COMPARAR</span>
+            <span class="mm-b pill ghost">REPETIR</span>
+            <span class="mm-b chip on">Instagram</span>
+            <span class="mm-b chip">TikTok</span>
+            <span class="mm-b menu">PATRONES</span>
+          </div>
+          <p class="mm-label mm-label-gap">IDEAS DE LOS GRÁFICOS · BOCETOS</p>
+          <div class="mm-mood">
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="mm-sketch" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter></svg>
+            <figure><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Boceto de un gráfico radial con tres porcentajes a la izquierda">
+              <g filter="url(#mm-sketch)" fill="none" stroke-linecap="round" stroke-width="1.7">
+                <path d="M250 100A50 50 0 0 0 250 200Z" fill="#c2d9c3" fill-opacity=".55" stroke="none"/>
+                <line x1="248.0" y1="208.0" x2="246.8" y2="242.9" stroke="#53785a"/><line x1="241.4" y1="207.4" x2="235.2" y2="248.9" stroke="#53785a"/><line x1="235.0" y1="206.0" x2="225.9" y2="239.8" stroke="#53785a"/><line x1="228.7" y1="204.0" x2="213.3" y2="243.0" stroke="#53785a"/><line x1="222.8" y1="201.2" x2="206.3" y2="232.1" stroke="#53785a"/><line x1="217.1" y1="197.8" x2="193.4" y2="232.4" stroke="#53785a"/><line x1="211.9" y1="193.8" x2="189.0" y2="220.2" stroke="#53785a"/><line x1="207.2" y1="189.2" x2="176.3" y2="217.6" stroke="#53785a"/><line x1="203.1" y1="184.1" x2="174.8" y2="204.7" stroke="#53785a"/><line x1="199.5" y1="178.6" x2="163.0" y2="199.2" stroke="#53785a"/><line x1="196.6" y1="172.7" x2="164.4" y2="186.3" stroke="#53785a"/><line x1="194.4" y1="166.5" x2="154.1" y2="178.4" stroke="#75a278"/><line x1="192.9" y1="160.1" x2="158.4" y2="166.1" stroke="#75a278"/><line x1="192.1" y1="153.5" x2="150.2" y2="156.1" stroke="#75a278"/><line x1="192.1" y1="147.0" x2="157.1" y2="145.1" stroke="#75a278"/><line x1="192.8" y1="140.4" x2="151.4" y2="133.5" stroke="#75a278"/><line x1="194.2" y1="134.0" x2="160.6" y2="124.4" stroke="#75a278"/><line x1="196.4" y1="127.8" x2="157.6" y2="111.7" stroke="#75a278"/><line x1="199.3" y1="121.9" x2="168.7" y2="104.9" stroke="#75a278"/><line x1="202.8" y1="116.3" x2="168.6" y2="91.9" stroke="#aabd9f"/><line x1="206.9" y1="111.2" x2="180.9" y2="87.8" stroke="#aabd9f"/><line x1="211.6" y1="106.6" x2="183.7" y2="75.1" stroke="#aabd9f"/><line x1="216.7" y1="102.5" x2="196.7" y2="73.8" stroke="#aabd9f"/><line x1="222.3" y1="99.0" x2="202.3" y2="62.1" stroke="#aabd9f"/><line x1="228.3" y1="96.2" x2="215.2" y2="63.8" stroke="#aabd9f"/><line x1="234.5" y1="94.1" x2="223.3" y2="53.6" stroke="#aabd9f"/><line x1="240.9" y1="92.7" x2="235.5" y2="58.1" stroke="#aabd9f"/>
+                <path d="M250.0 262.0A112 112 0 0 1 250.0 38.0" stroke="#75a278" stroke-width="1.3" stroke-dasharray="1 6"/>
+                <path d="M250 24V276" stroke="#aabd9f" stroke-dasharray="4 5" stroke-width="1.2"/>
+                <path d="M250.0 90.0A60 60 0 0 1 250.0 210.0" stroke="#c2d9c3" stroke-dasharray="3 5"/><path d="M250.0 64.0A86 86 0 0 1 250.0 236.0" stroke="#c2d9c3" stroke-dasharray="3 6"/><path d="M250.0 38.0A112 112 0 0 1 250.0 262.0" stroke="#c2d9c3" stroke-dasharray="3 7"/>
+                <g stroke="#151714" stroke-width="7" opacity=".85"><path d="M30 40h46M30 150h46M30 260h46"/></g>
+                <g stroke="#aabd9f" stroke-width="3"><path d="M30 58h86M30 168h86M30 278h86" opacity=".9"/></g>
+                <g stroke="#75a278" stroke-width="1.2"><path d="M124 40H250M124 150H138M124 260H250"/></g>
+                <g fill="#75a278" stroke="none"><circle cx="250" cy="40" r="4"/><circle cx="138" cy="150" r="4"/><circle cx="250" cy="260" r="4"/></g>
+              </g></svg><figcaption>15 DÍAS · IDEA: GRÁFICO RADIAL</figcaption></figure>
+            <figure><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Boceto de una línea de tiempo con barras por aplicación">
+              <defs>
+                <pattern id="mm-h1" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#53785a" stroke-width="2"/></pattern>
+                <pattern id="mm-h2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#75a278" stroke-width="2"/></pattern>
+                <pattern id="mm-h3" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7" stroke="#aabd9f" stroke-width="2"/></pattern>
+              </defs>
+              <g filter="url(#mm-sketch)" fill="none" stroke-linecap="round" stroke-width="1.7">
+                <path d="M26 30h70" stroke="#151714" stroke-width="6" opacity=".85"/><path d="M26 46h40" stroke="#aabd9f" stroke-width="3"/>
+                <g stroke="#aabd9f" stroke-dasharray="3 6" stroke-width="1.2"><path d="M110 70V270M182 70V270M254 70V270M326 70V270M390 70V270"/></g>
+                <path d="M110 270H390" stroke="#75a278"/>
+                <g stroke="#53785a"><rect x="110" y="86" width="64" height="24" rx="8" fill="url(#mm-h1)"/><rect x="262" y="86" width="40" height="24" rx="8" fill="url(#mm-h1)"/></g>
+                <g stroke="#75a278"><rect x="196" y="132" width="92" height="24" rx="8" fill="url(#mm-h2)"/></g>
+                <g stroke="#75a278"><rect x="140" y="178" width="38" height="24" rx="8" fill="url(#mm-h2)"/><rect x="318" y="178" width="60" height="24" rx="8" fill="url(#mm-h2)"/></g>
+                <g stroke="#aabd9f"><rect x="226" y="224" width="118" height="24" rx="8" fill="url(#mm-h3)"/></g>
+                <g stroke="#aabd9f" stroke-width="3"><path d="M26 98h54M26 144h46M26 190h60M26 236h38"/></g>
+              </g>
+              <g fill="#6f776c" font-family="DM Sans,Arial,sans-serif" font-size="9" font-weight="600" letter-spacing=".08em" text-anchor="middle"><text x="110" y="286">00</text><text x="182" y="286">06</text><text x="254" y="286">12</text><text x="326" y="286">18</text><text x="390" y="286" text-anchor="end">24</text></g>
+            </svg><figcaption>DIARIO · IDEA: LÍNEA DE TIEMPO</figcaption></figure>
+            <figure><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Boceto de una rueda de horas con la hora seleccionada y su aplicación">
+              <g filter="url(#mm-sketch)" fill="none" stroke-linecap="round" stroke-width="1.7">
+                <circle cx="-50" cy="150" r="180" stroke="#aabd9f" stroke-width="1.4"/>
+                <circle cx="91.8" cy="39.2" r="3" fill="#aabd9f" stroke="none"/><circle cx="120.2" cy="91.4" r="3" fill="#aabd9f" stroke="none"/><circle cx="130.0" cy="150.0" r="5" fill="#53785a" stroke="none"/><circle cx="120.2" cy="208.6" r="3" fill="#aabd9f" stroke="none"/><circle cx="91.8" cy="260.8" r="3" fill="#aabd9f" stroke="none"/>
+              </g>
+              <g filter="url(#mm-sketch)" font-family="Akzidenz-Grotesk,Arial Black,Arial,sans-serif" font-weight="800" letter-spacing="-.05em"><text transform="translate(115.5 20.7) rotate(-38)" font-size="24" opacity="0.28" fill="#53785a" dominant-baseline="central">21</text><text transform="translate(148.6 81.6) rotate(-19)" font-size="24" opacity="0.5" fill="#53785a" dominant-baseline="central">22</text><text transform="translate(160.0 150.0) rotate(0)" font-size="58" opacity="1" fill="#151714" dominant-baseline="central">23</text><text transform="translate(148.6 218.4) rotate(19)" font-size="24" opacity="0.5" fill="#53785a" dominant-baseline="central">00</text><text transform="translate(115.5 279.3) rotate(38)" font-size="24" opacity="0.28" fill="#53785a" dominant-baseline="central">01</text></g>
+              <g filter="url(#mm-sketch)" fill="none" stroke-linecap="round"><path d="M268 134h74" stroke="#151714" stroke-width="7" opacity=".85"/><path d="M268 156h92" stroke="#aabd9f" stroke-width="3"/><path d="M268 170h60" stroke="#aabd9f" stroke-width="3"/><path d="M268 190h44" stroke="#75a278" stroke-width="4"/></g>
+            </svg><figcaption>PATRONES · IDEA: RUEDA DE HORAS</figcaption></figure>
+          </div>
+        </div>
+
+        <h4 class="mm-sub-title">Las cuatro preguntas</h4>
+        <div class="mm-qa" id="mm-qa">
+          <div class="mm-q">
+            <h3><button class="mm-q-btn" type="button" id="mm-q1" aria-expanded="false" aria-controls="mm-a1"><span class="mm-q-n">01</span><span class="mm-q-t">¿Qué estoy haciendo?</span><span class="mm-q-i" aria-hidden="true"></span></button></h3>
+            <div class="mm-a" id="mm-a1" role="region" aria-labelledby="mm-q1"><div>
+              <p>Una web que cuenta cómo se distribuye mi actividad digital a lo largo del día. Con 15 días de registro de qué aplicación usé en cada franja horaria construyo un reparto general, un calendario, una rutina media y una comparación con el día del visitante.</p>
+              <p>Describo lo que muestran mis registros, sin atribuir causas.</p>
+            </div></div>
+          </div>
+          <div class="mm-q">
+            <h3><button class="mm-q-btn" type="button" id="mm-q2" aria-expanded="false" aria-controls="mm-a2"><span class="mm-q-n">02</span><span class="mm-q-t">¿Cómo lo estoy haciendo?</span><span class="mm-q-i" aria-hidden="true"></span></button></h3>
+            <div class="mm-a" id="mm-a2" role="region" aria-labelledby="mm-q2"><div>
+              <p>Anoté a mano en un diario lo que marcaba Tiempo de uso del iPhone, lo pasé a una base de datos y calculé los porcentajes y las medias con JavaScript. La web avanza de lo general a lo personal: primero el reparto entre aplicaciones, después cada día, luego los patrones y, al final, el día de quien la visita.</p>
+              <p>Cada gráfico sale de los mismos datos, así que si cambian los registros, cambia toda la web.</p>
+            </div></div>
+          </div>
+          <div class="mm-q">
+            <h3><button class="mm-q-btn" type="button" id="mm-q3" aria-expanded="false" aria-controls="mm-a3"><span class="mm-q-n">03</span><span class="mm-q-t">¿A quién va dirigida?</span><span class="mm-q-i" aria-hidden="true"></span></button></h3>
+            <div class="mm-a" id="mm-a3" role="region" aria-labelledby="mm-q3"><div>
+              <p>A cualquier persona que use el móvil a lo largo del día y alguna vez se haya preguntado a qué hora y en qué se le va el tiempo. Está pensada sobre todo para recorrerse en escritorio, con una parte interactiva para que cada visitante se compare conmigo.</p>
+              <!-- EDITAR: público al que va dirigida la web -->
+            </div></div>
+          </div>
+          <div class="mm-q">
+            <h3><button class="mm-q-btn" type="button" id="mm-q4" aria-expanded="false" aria-controls="mm-a4"><span class="mm-q-n">04</span><span class="mm-q-t">¿Por qué lo estoy haciendo?</span><span class="mm-q-i" aria-hidden="true"></span></button></h3>
+            <div class="mm-a" id="mm-a4" role="region" aria-labelledby="mm-q4"><div>
+              <p>Porque solemos saber cuánto usamos el móvil, pero casi nunca cuándo ni en qué. Quería ver si había un orden detrás de lo cotidiano y contarlo de una forma en la que el visitante se reconozca y tenga ganas de interactuar.</p>
+              <!-- EDITAR: motivación personal -->
+            </div></div>
+          </div>
         </div>
       </div>
-      <footer class="site-footer section-shell"><span>MI ACTIVIDAD DIGITAL · 2026</span><a href="#inicio">Volver arriba ↑</a><span>FUENTE: TIEMPO DE USO EN IPHONE</span></footer>
+
+      <div class="mm-block" id="mm-valores">
+        <span class="mm-kicker">05 · VALORES</span>
+        <h3 class="mm-title">Lo que he intentado<br>cuidar.</h3>
+        <div class="mm-values">
+          <div class="mm-drum-wrap">
+            <div class="mm-drum" id="mm-drum" tabindex="0" role="listbox" aria-label="Valores del proyecto. Desplaza o usa las flechas arriba y abajo.">
+              <div class="mm-vi" role="option" data-title="Honestidad" data-desc="Muestro los datos tal como los anoté y señalo sus límites. Si algo no cuadra del todo, lo digo.">Honestidad</div>
+              <div class="mm-vi" role="option" data-title="Calma" data-desc="Poco ruido visual, mucho espacio en blanco y un ritmo de lectura tranquilo.">Calma</div>
+              <div class="mm-vi" role="option" data-title="Curiosidad" data-desc="Mirar lo cotidiano como algo que merece una pregunta.">Curiosidad</div>
+              <div class="mm-vi" role="option" data-title="Cercanía" data-desc="Un proyecto personal, contado en primera persona, que invita al visitante a compararse conmigo.">Cercanía</div>
+              <div class="mm-vi" role="option" data-title="Claridad" data-desc="Una idea por gráfico, etiquetas sencillas y una jerarquía tipográfica marcada.">Claridad</div>
+              <div class="mm-vi" role="option" data-title="Sin juicio" data-desc="Observo patrones sin reproches ni explicaciones que los datos no demuestran.">Sin juicio</div>
+            </div>
+            <div class="mm-drum-sel" aria-hidden="true"></div>
+          </div>
+          <div class="mm-vinfo" id="mm-vinfo" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="mm-block alt" id="mm-tono">
+        <span class="mm-kicker">06 · TONO</span>
+        <h3 class="mm-title">Encuentra el tono<br>de esta web.</h3>
+        <p class="mm-body">Mueve los faders hasta dar con el tono en el que está contada. Cuando un canal encaje, se quedará fijo y se iluminará.</p>
+        <div class="mm-mixer" id="mm-mixer" style="margin-top:clamp(28px,4vw,48px)">
+          <div class="mm-mixer-top"><span>MEZCLADOR DE TONO</span><span id="mm-mixer-count" aria-live="polite"></span></div>
+          <div class="mm-chs" id="mm-chs"></div>
+          <div class="mm-result" id="mm-result" aria-live="polite">Aún no has encontrado el tono.</div>
+        </div>
+      </div>
     </section>
   </main>
 </body>
